@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CourtiaQC</title>
+<style>
+* { box-sizing: border-box;}
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #f2f5f3; color: #1c2b26;}
+main { max-width: 620px; margin: 0 auto; padding: 18px 14px 40px;}
+h1 { font-size: 21px; margin: 4px 0 6px; color: #0b6e4f;}
+.sub { color: #5a6b64; font-size: 14px; margin: 0 0 12px; line-height: 1.5;}
+.langbar { display: flex; gap: 8px; margin-bottom: 14px;}
+.langbar button { flex: 1; padding: 9px; border: 1px solid #0b6e4f; background: #fff; color: #0b6e4f; border-radius: 8px; font-size: 15px; cursor: pointer;}
+.langbar button.on { background: #0b6e4f; color: #fff; font-weight: 700;}
+.autop { display: flex; gap: 10px; align-items: flex-start; background: #eef5f1; border: 1px solid #0b6e4f; border-radius: 10px; padding: 11px 12px; margin-bottom: 16px; font-size: 14px; cursor: pointer;}
+.autop input { width: 20px; height: 20px; margin-top: 1px; accent-color: #0b6e4f; flex: none;}
+section { margin-bottom: 20px;}
+.card { background: #fff; border: 1px solid #dde5e1; border-radius: 12px; padding: 14px; margin-bottom: 10px;}
+.card h3 { margin: 0 0 10px; font-size: 16px; display: flex; justify-content: space-between; align-items: center;}
+.rm { border: 1px solid #c8d4cf; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: #8a2b1d;}
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px;}
+.fld { display: block;}
+.fld.full { grid-column: 1 / -1;}
+.fld span { display: block; font-size: 13px; color: #5a6b64; margin-bottom: 4px;}
+.fld input,.fld select { width: 100%; padding: 10px; border: 1px solid #c8d4cf; border-radius: 8px; font-size: 16px; background: #fff;}
+.fld input.warn { border-color: #c0392b; background: #fdf0ee;}
+.photob { border: 1.5px dashed #7fae9c; border-radius: 10px; padding: 10px; margin-top: 12px; background: #f4faf7;}
+.photob.fld span { color: #0b6e4f; font-weight: 600;}
+.status { font-size: 13px; margin-top: 7px; min-height: 16px; color: #34544a;}
+.status.err { color: #c0392b;}
+.vinrow { display: flex; gap: 8px;}
+.vinrow input { flex: 1;}
+.add { width: 100%; padding: 11px; border: 1.5px dashed #0b6e4f; background: #eef5f1; color: #0b6e4f; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;}
+.scanbtn,.decbtn { padding: 9px 14px; border: 1px solid #0b6e4f; background: #0b6e4f; color: #fff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px;}
+.decbtn { margin-top: 0; flex: none;}
+#copyBtn { width: 100%; padding: 15px; border: none; background: #0b6e4f; color: #fff; border-radius: 10px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 6px;}
+#copyMsg { text-align: center; color: #0b6e4f; font-weight: 600; margin-top: 10px; min-height: 20px; font-size: 15px;}
+#outText { width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #c8d4cf; border-radius: 8px; font-size: 13px; display: none;}
+.localnote { background: #eef5f1; border: 1px solid #0b6e4f; color: #0b6e4f; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.55; margin: 0 0 14px; }
+.priv { color: #5a6b64; font-size: 12.5px; line-height: 1.55; margin-top: 14px;}
+</style>
+</head>
+<body>
+<main>
+<h1 data-i18n="title"></h1>
+<p class="sub" data-i18n="sub"></p>
+<p class="localnote" data-i18n="localNote"></p>
+<div class="langbar">
+<button type="button" data-lang="zh" data-i18n="langZh">中文</button>
+<button type="button" data-lang="fr" data-i18n="langFr">Français</button>
+<button type="button" data-lang="en" class="on" data-i18n="langEn">English</button>
+</div>
+
+<label class="autop"><input type="checkbox" id="autoParse" checked><span data-i18n="autoParse"></span></label>
+
+<section>
+<div id="drivers"></div>
+<button type="button" class="add" id="addDriver" data-i18n="addDriver"></button>
+</section>
+
+<section>
+<div id="vehicles"></div>
+<button type="button" class="add" id="addVehicle" data-i18n="addVehicle"></button>
+</section>
+
+<section>
+<div id="props"></div>
+<button type="button" class="add" id="addProp" data-i18n="addProp"></button>
+</section>
+
+<button type="button" id="copyBtn" data-i18n="copy"></button>
+<div id="copyMsg"></div>
+<textarea id="outText" rows="12" readonly></textarea>
+<p class="priv" data-i18n="priv"></p>
+</main>
+
+<script src="libs/tesseract/tesseract.min.js"></script>
+<script src="licence.js"></script>
+<script src="vin.js"></script>
+<script>
+'use strict';
+var L = {
+zh: { title: 'CourtiaQC · 客户资料', sub: '请填写下面的表格，然后点「复制」，把文字粘贴到发给经纪人的消息里即可。驾照可以拍照自动识别，车辆可以凭 VIN 自动解码。',
+langZh: '中文', langFr: '法语', langEn: '英语',
+localNote: '🔒 安全提示：本页所有信息（包括驾照照片）都在您的设备上本地处理，不会上传到任何服务器，没有安全问题。',
+autoParse: '自动解析：上传驾照照片后自动识别，输入完整 VIN 后自动解码（不勾选时，点按钮手动解析）',
+driver: '驾驶员', vehicle: '车辆', property: '房产',
+surname: '姓', firstname: '名', dob: '出生日期', number: '驾照号', sex: '性别', sexM: '男', sexF: '女',
+address: '地址', city: '城市', postal: '邮编',
+photo: '可选 · 驾照照片自动填写（不想拍可直接打字）', scanBtn: '📷 识别驾照', scanning: '正在识别… ', scanOk: '✓ 已自动填入，请核对一遍', scanFail: '没识别出驾照号，请重拍或手动填写', noPhoto: '请先选择驾照照片',
+vin: 'VIN（车辆识别号）', model: '型号', buyyear: '购买年份', modelPh: '例如 Corolla Cross', buyYearPh: '例如 2021',
+decodeBtn: '解码', decoding: '正在解码…', decodeOk: '✓ 已解码：', decodeFail: '解码失败，请核对 VIN 或手动填写型号',
+heating: '供暖方式', oiltank: '油箱年份', roof: '房顶年份', mortgage: '贷款银行',
+addDriver: '+ 再加一位驾驶员', addVehicle: '+ 再加一辆车', addProp: '+ 再加一处房产', remove: '删除',
+copy: '📋 复制我的资料', copied: '✓ 已复制！请粘贴到消息里发给经纪人。', copyManual: '请长按下面文本框，全选并复制，然后发给经纪人：',
+head: '',
+priv: '只有您点「复制」并亲自发送的文字会到达经纪人。' },
+fr: { title: 'CourtiaQC · Informations client', sub: 'Remplissez ce formulaire, puis touchez « Copier » et collez le texte dans un message à votre courtier. Le permis peut être lu par photo et le véhicule décodé par son NIV.',
+langZh: 'Chinois', langFr: 'Français', langEn: 'Anglais',
+localNote: '🔒 Sécurité : toutes les informations de cette page — y compris la photo de votre permis — sont traitées localement sur votre appareil et ne sont envoyées à aucun serveur. Aucun souci de sécurité.',
+autoParse: 'Analyse automatique: lecture du permis dès l’ajout de la photo et décodage du NIV dès qu’il est complet (sinon, utilisez les boutons)',
+driver: 'Conducteur', vehicle: 'Véhicule', property: 'Propriété',
+surname: 'Nom de famille', firstname: 'Prénom', dob: 'Date de naissance', number: 'N° de permis', sex: 'Sexe', sexM: 'Homme', sexF: 'Femme',
+address: 'Adresse', city: 'Ville', postal: 'Code postal',
+photo: 'Optionnel · Photo du permis : remplissage automatique (ou tapez à la main)', scanBtn: '📷 Lire le permis', scanning: 'Lecture en cours… ', scanOk: '✓ Rempli automatiquement — veuillez vérifier', scanFail: 'Numéro de permis non reconnu — reprenez la photo ou remplissez à la main', noPhoto: 'Choisissez d’abord la photo du permis',
+vin: 'NIV', model: 'Modèle', buyyear: 'Année d’achat', modelPh: 'ex. Corolla Cross', buyYearPh: 'ex. 2021',
+decodeBtn: 'Décoder', decoding: 'Décodage en cours…', decodeOk: '✓ Décodé: ', decodeFail: 'Décodage impossible — vérifiez le NIV ou saisissez le modèle',
+heating: 'Mode de chauffage', oiltank: 'Année du réservoir d’huile', roof: 'Année de la toiture', mortgage: 'Créancier hypothécaire',
+addDriver: '+ Ajouter un conducteur', addVehicle: '+ Ajouter un véhicule', addProp: '+ Ajouter une propriété', remove: 'Retirer',
+copy: '📋 Copier mes informations', copied: '✓ Copié! Collez le texte dans un message à votre courtier.', copyManual: 'Touchez longuement le texte ci-dessous, tout sélectionner, copier, puis envoyez-le à votre courtier:',
+head: '',
+priv: 'Seul le texte que vous copiez et envoyez vous-même parvient à votre courtier.' },
+en: { title: 'CourtiaQC · Client information', sub: 'Fill in this form, then tap “Copy” and paste the text into a message to your broker. Your licence can be read from a photo and your vehicle decoded from its VIN.',
+langZh: 'Chinese', langFr: 'French', langEn: 'English',
+localNote: '🔒 Security note: everything on this page — including your licence photo — is processed locally on your device and is never uploaded to any server. There are no security concerns.',
+autoParse: 'Auto-parse: read the licence as soon as a photo is added, and decode the VIN as soon as it is complete (otherwise use the buttons)',
+driver: 'Driver', vehicle: 'Vehicle', property: 'Property',
+surname: 'Last name', firstname: 'First name', dob: 'Date of birth', number: 'Licence number', sex: 'Sex', sexM: 'Male', sexF: 'Female',
+address: 'Address', city: 'City', postal: 'Postal code',
+photo: 'Optional · Licence photo auto-fill (or just type it in)', scanBtn: '📷 Scan licence', scanning: 'Scanning… ', scanOk: '✓ Filled in automatically — please double-check', scanFail: 'Could not read the licence number — retake the photo or type it in', noPhoto: 'Choose a licence photo first',
+vin: 'VIN', model: 'Model', buyyear: 'Year purchased', modelPh: 'e.g. Corolla Cross', buyYearPh: 'e.g. 2021',
+decodeBtn: 'Decode', decoding: 'Decoding…', decodeOk: '✓ Decoded: ', decodeFail: 'Decode failed — check the VIN or type the model',
+heating: 'Heating', oiltank: 'Oil tank year', roof: 'Roof year', mortgage: 'Mortgage lender',
+addDriver: '+ Add a driver', addVehicle: '+ Add a vehicle', addProp: '+ Add a property', remove: 'Remove',
+copy: '📋 Copy my information', copied: '✓ Copied! Paste the text into a message to your broker.', copyManual: 'Long-press the text below, select all and copy, then send it to your broker:',
+head: '[Client information]',
+priv: 'Only the text you copy and send yourself reaches your broker.' }
+};
+var lang = 'zh';
+function t(k) { return L[lang][k] || k;}
+
+var DRIVER_FIELDS = [
+['surname', '', 0], ['firstname', '', 0], ['dob', 'date', 0], ['number', '', 0],
+['sex', 'sex', 0], ['address', '', 1], ['city', '', 0], ['postal', '', 0]
+];
+var VEHICLE_FIELDS = [['model', '', 0], ['buyyear', 'number', 0]];
+var PROP_FIELDS = [
+['address', '', 1], ['city', '', 0], ['postal', '', 0],
+['heating', '', 0], ['oiltank', 'number', 0], ['roof', 'number', 0], ['mortgage', '', 1]
+];
+var LABEL2KEY = { '驾照号': 'number', '出生日期': 'dob', '姓': 'surname', '名': 'firstname', '地址': 'address', '城市': 'city', '邮编': 'postal', '性别': 'sex'};
+
+function fieldHtml(k, type, full) {
+if (type === 'sex') {
+return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="sex"></span>' +
+'<select data-k="sex"><option value=""></option><option></option><option></option></select></label>';
+}
+return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="' + k + '"></span>' +
+'<input data-k="' + k + '" type="' + (type || 'text') + '" autocomplete="off"' +
+(k === 'model'? ' data-i18n-ph="modelPh"': '') + (k === 'buyyear'? ' data-i18n-ph="buyYearPh" inputmode="numeric"': '') + '></label>';
+}
+function cardEl(kind, fieldsHtml) {
+var d = document.createElement('div');
+d.className = 'card'; d.dataset.kind = kind;
+d.innerHTML = '<h3><span class="ct"></span><button type="button" class="rm" data-i18n="remove"></button></h3>' + fieldsHtml;
+d.querySelector('.rm').addEventListener('click', function () { d.remove(); renumber();});
+return d;
+}
+function driverCard() {
+var html = '<div class="grid">' + DRIVER_FIELDS.map(function (f) { return fieldHtml(f[0], f[1], f[2]);}).join('') + '</div>' +
+'<div class="photob"><label class="fld"><span data-i18n="photo"></span>' +
+'<input type="file" accept="image/*" class="licfile"></label>' +
+'<button type="button" class="scanbtn" data-i18n="scanBtn"></button>' +
+'<div class="status scanstatus"></div></div>';
+var d = cardEl('driver', html);
+var fileInp = d.querySelector('.licfile');
+fileInp.addEventListener('change', function () {
+if (document.getElementById('autoParse').checked && fileInp.files && fileInp.files[0]) runScan(d);
+});
+d.querySelector('.scanbtn').addEventListener('click', function () { runScan(d);});
+return d;
+}
+function vehicleCard() {
+var html = '<label class="fld"><span data-i18n="vin"></span>' +
+'<span class="vinrow"><input data-k="vin" type="text" autocomplete="off" spellcheck="false" style="text-transform:uppercase">' +
+'<button type="button" class="decbtn" data-i18n="decodeBtn"></button></span></label>' +
+'<div class="status vinstatus"></div>' +
+'<div class="grid" style="margin-top:10px">' + VEHICLE_FIELDS.map(function (f) { return fieldHtml(f[0], f[1], f[2]);}).join('') + '</div>';
+var d = cardEl('vehicle', html);
+var vinInp = d.querySelector('[data-k="vin"]');
+vinInp.addEventListener('input', function () {
+var v = vinInp.value.toUpperCase().replace(/\s+/g, '');
+vinInp.classList.toggle('warn',!!v &&!/^[A-HJ-NPR-Z0-9]{17}$/.test(v));
+if (document.getElementById('autoParse').checked && /^[A-HJ-NPR-Z0-9]{17}$/.test(v) && d._decodedFor!== v) runDecode(d);
+});
+d.querySelector('.decbtn').addEventListener('click', function () { runDecode(d);});
+return d;
+}
+function propCard() {
+return cardEl('property', '<div class="grid">' + PROP_FIELDS.map(function (f) { return fieldHtml(f[0], f[1], f[2]);}).join('') + '</div>');
+}
+function addCard(kind) {
+var box = document.getElementById(kind === 'driver'? 'drivers': kind === 'vehicle'? 'vehicles': 'props');
+var d = kind === 'driver'? driverCard(): kind === 'vehicle'? vehicleCard(): propCard();
+box.appendChild(d);
+applyLangTo(d);
+renumber();
+return d;
+}
+function renumber() {
+['driver', 'vehicle', 'property'].forEach(function (kind) {
+var cards = document.querySelectorAll('.card[data-kind="' + kind + '"]');
+cards.forEach(function (c, i) {
+c.querySelector('.ct').textContent = t(kind) + ' ' + (i + 1);
+c.querySelector('.rm').style.visibility = cards.length === 1? 'hidden': '';
+});
+});
+}
+function applyLangTo(root) {
+root.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n'));});
+root.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph'));});
+root.querySelectorAll('select[data-k="sex"]').forEach(function (sel) {
+var cur = sel.selectedIndex;
+sel.options[1].textContent = t('sexM');
+sel.options[2].textContent = t('sexF');
+sel.selectedIndex = cur;
+});
+}
+function setLang(l) {
+lang = l;
+document.title = t('title');
+document.documentElement.lang = l === 'zh' ? 'zh-CN' : l;
+document.querySelectorAll('[data-lang]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === l);});
+applyLangTo(document);
+renumber();
+}
+
+/* ---------- 驾照扫描（本机 OCR，照片不上传） ---------- */
+var ocrWorkerPromise = null, ocrStatusEl = null;
+function getOcrWorker() {
+if (!ocrWorkerPromise) {
+ocrWorkerPromise = Tesseract.createWorker('eng+fra', '1', {
+workerPath: 'libs/tesseract/worker.min.js',
+corePath: 'libs/tesseract/',
+langPath: 'libs/tesseract/lang',
+gzip: true, cacheMethod: 'none',
+logger: function (m) {
+if (m.status === 'recognizing text' && ocrStatusEl) {
+ocrStatusEl.textContent = t('scanning') + Math.round(m.progress * 100) + '%';
+}
+}
+});
+}
+return ocrWorkerPromise;
+}
+function loadScaledCanvas(file) {
+return new Promise(function (resolve, reject) {
+var url = URL.createObjectURL(file);
+var img = new Image();
+img.onload = function () {
+var maxDim = 2000;
+var scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+var c = document.createElement('canvas');
+c.width = Math.round(img.naturalWidth * scale);
+c.height = Math.round(img.naturalHeight * scale);
+c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+URL.revokeObjectURL(url);
+resolve(c);
+};
+img.onerror = reject;
+img.src = url;
+});
+}
+function rotateCanvas(src, deg) {
+if (!deg) return src;
+var c = document.createElement('canvas');
+var swap = deg === 90 || deg === 270;
+c.width = swap? src.height: src.width;
+c.height = swap? src.width: src.height;
+var ctx = c.getContext('2d');
+ctx.translate(c.width / 2, c.height / 2);
+ctx.rotate(deg * Math.PI / 180);
+ctx.drawImage(src, -src.width / 2, -src.height / 2);
+return c;
+}
+function setField(card, k, v) {
+if (v == null || v === '') return;
+var inp = card.querySelector('[data-k="' + k + '"]');
+if (!inp) return;
+if (k === 'sex') { inp.selectedIndex = v === '男'? 1: v === '女'? 2: inp.selectedIndex; return;}
+inp.value = v;
+}
+function runScan(card) {
+var st = card.querySelector('.scanstatus');
+var fileInp = card.querySelector('.licfile');
+var file = fileInp.files && fileInp.files[0];
+if (!file) { st.textContent = t('noPhoto'); st.className = 'status scanstatus err'; return;}
+st.className = 'status scanstatus'; st.textContent = t('scanning');
+ocrStatusEl = st;
+loadScaledCanvas(file).then(function (canvas) {
+return getOcrWorker().then(function (worker) {
+return window.QCLicence.recognizeLicenceFront(
+function (img) { return worker.recognize(img);},
+function (deg) { return deg === 0? canvas: rotateCanvas(canvas, deg);});
+}).then(function (res) {
+var parsed = res && res.parsed;
+if (!parsed ||!parsed.ok) { st.textContent = t('scanFail'); st.className = 'status scanstatus err'; return;}
+var rec = {};
+(parsed.list || []).forEach(function (f) {
+var k = LABEL2KEY[f.label];
+if (k && rec[k] == null) rec[k] = f.value;
+});
+if (parsed.number) rec.number = parsed.number;
+if (parsed.dob) rec.dob = parsed.dob;
+Object.keys(rec).forEach(function (k) { setField(card, k, rec[k]);});
+st.textContent = t('scanOk');
+});
+}).catch(function () { st.textContent = t('scanFail'); st.className = 'status scanstatus err';});
+}
+
+/* ---------- VIN 解码 ---------- */
+function runDecode(card) {
+var st = card.querySelector('.vinstatus');
+var vinInp = card.querySelector('[data-k="vin"]');
+var vin = vinInp.value.toUpperCase().replace(/\s+/g, '');
+if (!vin) return;
+st.className = 'status vinstatus'; st.textContent = t('decoding');
+window.QCVin.decodeVin(vin).then(function (res) {
+if (!res || !res.ok || !res.info || (!res.info.make && !res.info.model)) { st.textContent = t('decodeFail'); st.className = 'status vinstatus err'; return;}
+card._decodedFor = vin;
+var info = res.info;
+var model = [info.make, info.model].filter(Boolean).join(' ');
+if (model) setField(card, 'model', model);
+st.textContent = t('decodeOk') + [info.year, model, info.body].filter(Boolean).join(' · ');
+}).catch(function () { st.textContent = t('decodeFail'); st.className = 'status vinstatus err';});
+}
+
+/* ---------- 复制 ---------- */
+function val(card, k) {
+var inp = card.querySelector('[data-k="' + k + '"]');
+return inp? String(inp.value || '').trim(): '';
+}
+function serialize() {
+var lines = [t('head')];
+function block(kind, fields) {
+document.querySelectorAll('.card[data-kind="' + kind + '"]').forEach(function (c, i) {
+var rows = [];
+fields.forEach(function (k) {
+var v = val(c, k);
+if (v) rows.push(t(k) + '：' + v);
+});
+if (rows.length) { lines.push('— ' + t(kind) + ' ' + (i + 1) + ' —'); lines.push.apply(lines, rows);}
+});
+}
+block('driver', ['surname', 'firstname', 'dob', 'number', 'sex', 'address', 'city', 'postal']);
+block('vehicle', ['vin', 'model', 'buyyear']);
+block('property', ['address', 'city', 'postal', 'heating', 'oiltank', 'roof', 'mortgage']);
+return lines.join('\n');
+}
+document.getElementById('copyBtn').addEventListener('click', function () {
+var text = serialize();
+var msg = document.getElementById('copyMsg');
+function fallback() {
+var ta = document.getElementById('outText');
+ta.value = text; ta.style.display = 'block'; ta.focus(); ta.select();
+msg.textContent = t('copyManual');
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(function () { msg.textContent = t('copied');}, fallback);
+} else fallback();
+});
+document.querySelectorAll('[data-lang]').forEach(function (b) {
+b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'));});
+});
+document.getElementById('addDriver').addEventListener('click', function () { addCard('driver');});
+document.getElementById('addVehicle').addEventListener('click', function () { addCard('vehicle');});
+document.getElementById('addProp').addEventListener('click', function () { addCard('property');});
+addCard('driver'); addCard('vehicle'); addCard('property');
+setLang('en');
+</script>
+</body>
+</html>
