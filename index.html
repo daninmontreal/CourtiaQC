@@ -17,6 +17,9 @@ h1 { font-size: 21px; margin: 4px 0 6px; color: #0b6e4f;}
 .autop input { width: 20px; height: 20px; margin-top: 1px; accent-color: #0b6e4f; flex: none;}
 .sameaddr { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; margin-bottom: 10px; color: #0b6e4f; font-weight: 600;}
 .sameaddr input { width: 19px; height: 19px; accent-color: #0b6e4f; flex: none;}
+.fld.chkrow { display: flex; gap: 8px; align-items: center; cursor: pointer; padding: 2px 0;}
+.fld.chkrow input { width: 19px; height: 19px; padding: 0; border: none; background: none; margin: 0; accent-color: #0b6e4f; flex: none;}
+.fld.chkrow span { display: inline; margin-bottom: 0; font-size: 14px; color: #1c2b26;}
 section { margin-bottom: 20px;}
 .card { background: #fff; border: 1px solid #dde5e1; border-radius: 12px; padding: 14px; margin-bottom: 10px;}
 .card h3 { margin: 0 0 10px; font-size: 16px; display: flex; justify-content: space-between; align-items: center;}
@@ -91,6 +94,8 @@ localNote: '🔒 安全提示：本页所有信息（包括驾照照片）都在
 autoParse: '自动解析：上传驾照照片后自动识别，输入完整 VIN 后自动解码（不勾选时，点按钮手动解析）',
 driver: '驾驶员', vehicle: '车辆', property: '房产',
 surname: '姓', firstname: '名', dob: '出生日期', number: '驾照号', sex: '性别', sexM: '男', sexF: '女',
+cnYears: '驾龄(中国)', qcYears: '驾龄(QC)', demerit: '3年内被扣过分', telematics: '同意使用驾驶习惯追踪 App', optNo: '否', optYes: '是',
+vehcond: '购买时车况', condNew: '新车', condUsed: '二手车', condDemo: 'Demo 车', usage: '车辆用途', usePleasure: '家用', useCommute: '通勤', useBusiness: '商用', annualKm: '每年行驶公里',
 address: '地址', city: '城市', postal: '邮编', sameAddr: '与驾照地址相同',
 photo: '可选 · 驾照照片自动填写（不想拍可直接打字）', scanBtn: '📷 识别驾照', scanning: '正在识别… ', scanOk: '✓ 已自动填入，请核对一遍', scanFail: '没识别出驾照号，请重拍或手动填写', noPhoto: '请先选择驾照照片',
 vin: 'VIN（车辆识别号）', model: '型号', buyyear: '购买年份', modelPh: '例如 Corolla Cross', buyYearPh: '例如 2021',
@@ -106,6 +111,8 @@ localNote: '🔒 Sécurité : toutes les informations de cette page — y compri
 autoParse: 'Analyse automatique: lecture du permis dès l’ajout de la photo et décodage du NIV dès qu’il est complet (sinon, utilisez les boutons)',
 driver: 'Conducteur', vehicle: 'Véhicule', property: 'Propriété',
 surname: 'Nom de famille', firstname: 'Prénom', dob: 'Date de naissance', number: 'N° de permis', sex: 'Sexe', sexM: 'Homme', sexF: 'Femme',
+cnYears: 'Expérience de conduite (Chine)', qcYears: 'Expérience de conduite (QC)', demerit: 'Points d’inaptitude (3 dernières années)', telematics: 'Accepte l’app de suivi des habitudes de conduite', optNo: 'Non', optYes: 'Oui',
+vehcond: 'État à l’achat', condNew: 'Neuf', condUsed: 'Occasion', condDemo: 'Démonstrateur', usage: 'Usage du véhicule', usePleasure: 'Plaisir', useCommute: 'Trajet travail', useBusiness: 'Affaires', annualKm: 'Kilométrage annuel (km)',
 address: 'Adresse', city: 'Ville', postal: 'Code postal', sameAddr: 'Même adresse que sur le permis',
 photo: 'Optionnel · Photo du permis : remplissage automatique (ou tapez à la main)', scanBtn: '📷 Lire le permis', scanning: 'Lecture en cours… ', scanOk: '✓ Rempli automatiquement — veuillez vérifier', scanFail: 'Numéro de permis non reconnu — reprenez la photo ou remplissez à la main', noPhoto: 'Choisissez d’abord la photo du permis',
 vin: 'NIV', model: 'Modèle', buyyear: 'Année d’achat', modelPh: 'ex. Corolla Cross', buyYearPh: 'ex. 2021',
@@ -121,6 +128,8 @@ localNote: '🔒 Security note: everything on this page — including your licen
 autoParse: 'Auto-parse: read the licence as soon as a photo is added, and decode the VIN as soon as it is complete (otherwise use the buttons)',
 driver: 'Driver', vehicle: 'Vehicle', property: 'Property',
 surname: 'Last name', firstname: 'First name', dob: 'Date of birth', number: 'Licence number', sex: 'Sex', sexM: 'Male', sexF: 'Female',
+cnYears: 'Driving experience (China)', qcYears: 'Driving experience (QC)', demerit: 'Demerit points in the last 3 years', telematics: 'Willing to use a driving-habits tracking app', optNo: 'No', optYes: 'Yes',
+vehcond: 'Condition when purchased', condNew: 'New', condUsed: 'Used', condDemo: 'Demo', usage: 'Vehicle use', usePleasure: 'Pleasure', useCommute: 'Commuting', useBusiness: 'Business', annualKm: 'Annual kilometres (km)',
 address: 'Address', city: 'City', postal: 'Postal code', sameAddr: 'Same address as on the licence',
 photo: 'Optional · Licence photo auto-fill (or just type it in)', scanBtn: '📷 Scan licence', scanning: 'Scanning… ', scanOk: '✓ Filled in automatically — please double-check', scanFail: 'Could not read the licence number — retake the photo or type it in', noPhoto: 'Choose a licence photo first',
 vin: 'VIN', model: 'Model', buyyear: 'Year purchased', modelPh: 'e.g. Corolla Cross', buyYearPh: 'e.g. 2021',
@@ -136,23 +145,29 @@ function t(k) { return L[lang][k] || k;}
 
 var DRIVER_FIELDS = [
 ['surname', '', 0], ['firstname', '', 0], ['dob', 'date', 0], ['number', '', 0],
-['sex', 'sex', 0], ['address', '', 1], ['city', '', 0], ['postal', '', 0]
+['sex', 'sex', 0], ['address', '', 1], ['city', '', 0], ['postal', '', 0],
+['cnYears', 'number', 0], ['qcYears', 'number', 0], ['demerit', 'sel:yesno', 0], ['telematics', 'chk', 1]
 ];
-var VEHICLE_FIELDS = [['model', '', 0], ['buyyear', 'number', 0]];
+var VEHICLE_FIELDS = [['model', '', 0], ['buyyear', 'number', 0], ['vehcond', 'sel:vehcond', 0], ['usage', 'sel:usage', 0], ['annualKm', 'number', 0]];
 var PROP_FIELDS = [
 ['address', '', 1], ['city', '', 0], ['postal', '', 0],
 ['heating', '', 0], ['oiltank', 'number', 0], ['roof', 'number', 0], ['mortgage', '', 1]
 ];
+var SELECTS = { sex: ['sexM', 'sexF'], yesno: ['optNo', 'optYes'], vehcond: ['condNew', 'condUsed', 'condDemo'], usage: ['usePleasure', 'useCommute', 'useBusiness']};
 var LABEL2KEY = { '驾照号': 'number', '出生日期': 'dob', '姓': 'surname', '名': 'firstname', '地址': 'address', '城市': 'city', '邮编': 'postal', '性别': 'sex'};
 
 function fieldHtml(k, type, full) {
-if (type === 'sex') {
-return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="sex"></span>' +
-'<select data-k="sex"><option value=""></option><option></option><option></option></select></label>';
+if (type === 'sex' || type.indexOf('sel:') === 0) {
+var grp = type === 'sex'? 'sex': type.slice(4);
+return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="' + k + '"></span>' +
+'<select data-k="' + k + '" data-opts="' + grp + '"><option value=""></option></select></label>';
+}
+if (type === 'chk') {
+return '<label class="fld chkrow' + (full? ' full': '') + '"><input type="checkbox" data-k="' + k + '"><span data-i18n="' + k + '"></span></label>';
 }
 return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="' + k + '"></span>' +
 '<input data-k="' + k + '" type="' + (type || 'text') + '" autocomplete="off"' +
-(k === 'model'? ' data-i18n-ph="modelPh"': '') + (k === 'buyyear'? ' data-i18n-ph="buyYearPh" inputmode="numeric"': '') + '></label>';
+(k === 'model'? ' data-i18n-ph="modelPh"': '') + (k === 'buyyear'? ' data-i18n-ph="buyYearPh" inputmode="numeric"': '') + (['annualKm', 'cnYears', 'qcYears'].indexOf(k) >= 0? ' inputmode="numeric"': '') + '></label>';
 }
 function cardEl(kind, fieldsHtml) {
 var d = document.createElement('div');
@@ -236,11 +251,11 @@ c.querySelector('.rm').style.visibility = cards.length === 1? 'hidden': '';
 function applyLangTo(root) {
 root.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n'));});
 root.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph'));});
-root.querySelectorAll('select[data-k="sex"]').forEach(function (sel) {
+root.querySelectorAll('select[data-opts]').forEach(function (sel) {
 var cur = sel.selectedIndex;
-sel.options[1].textContent = t('sexM');
-sel.options[2].textContent = t('sexF');
-sel.selectedIndex = cur;
+var keys = SELECTS[sel.getAttribute('data-opts')] || [];
+sel.innerHTML = '<option value=""></option>' + keys.map(function (ok) { return '<option>' + t(ok) + '</option>';}).join('');
+sel.selectedIndex = Math.min(cur, keys.length);
 });
 }
 function setLang(l) {
@@ -356,7 +371,9 @@ st.textContent = t('decodeOk') + [info.year, model, info.body].filter(Boolean).j
 /* ---------- 复制 ---------- */
 function val(card, k) {
 var inp = card.querySelector('[data-k="' + k + '"]');
-return inp? String(inp.value || '').trim(): '';
+if (!inp) return '';
+if (inp.type === 'checkbox') return inp.checked? t('optYes'): t('optNo');
+return String(inp.value || '').trim();
 }
 function serialize() {
 var lines = [t('head')];
@@ -370,8 +387,8 @@ if (v) rows.push(t(k) + '：' + v);
 if (rows.length) { lines.push('— ' + t(kind) + ' ' + (i + 1) + ' —'); lines.push.apply(lines, rows);}
 });
 }
-block('driver', ['surname', 'firstname', 'dob', 'number', 'sex', 'address', 'city', 'postal']);
-block('vehicle', ['vin', 'model', 'buyyear']);
+block('driver', ['surname', 'firstname', 'dob', 'number', 'sex', 'address', 'city', 'postal', 'cnYears', 'qcYears', 'demerit', 'telematics']);
+block('vehicle', ['vin', 'model', 'buyyear', 'vehcond', 'usage', 'annualKm']);
 block('property', ['address', 'city', 'postal', 'heating', 'oiltank', 'roof', 'mortgage']);
 return lines.join('\n');
 }
