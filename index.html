@@ -15,6 +15,8 @@ h1 { font-size: 21px; margin: 4px 0 6px; color: #0b6e4f;}
 .langbar button.on { background: #0b6e4f; color: #fff; font-weight: 700;}
 .autop { display: flex; gap: 10px; align-items: flex-start; background: #eef5f1; border: 1px solid #0b6e4f; border-radius: 10px; padding: 11px 12px; margin-bottom: 16px; font-size: 14px; cursor: pointer;}
 .autop input { width: 20px; height: 20px; margin-top: 1px; accent-color: #0b6e4f; flex: none;}
+.sameaddr { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; margin-bottom: 10px; color: #0b6e4f; font-weight: 600;}
+.sameaddr input { width: 19px; height: 19px; accent-color: #0b6e4f; flex: none;}
 section { margin-bottom: 20px;}
 .card { background: #fff; border: 1px solid #dde5e1; border-radius: 12px; padding: 14px; margin-bottom: 10px;}
 .card h3 { margin: 0 0 10px; font-size: 16px; display: flex; justify-content: space-between; align-items: center;}
@@ -87,7 +89,7 @@ localNote: '🔒 安全提示：本页所有信息（包括驾照照片）都在
 autoParse: '自动解析：上传驾照照片后自动识别，输入完整 VIN 后自动解码（不勾选时，点按钮手动解析）',
 driver: '驾驶员', vehicle: '车辆', property: '房产',
 surname: '姓', firstname: '名', dob: '出生日期', number: '驾照号', sex: '性别', sexM: '男', sexF: '女',
-address: '地址', city: '城市', postal: '邮编',
+address: '地址', city: '城市', postal: '邮编', sameAddr: '与驾照地址相同',
 photo: '可选 · 驾照照片自动填写（不想拍可直接打字）', scanBtn: '📷 识别驾照', scanning: '正在识别… ', scanOk: '✓ 已自动填入，请核对一遍', scanFail: '没识别出驾照号，请重拍或手动填写', noPhoto: '请先选择驾照照片',
 vin: 'VIN（车辆识别号）', model: '型号', buyyear: '购买年份', modelPh: '例如 Corolla Cross', buyYearPh: '例如 2021',
 decodeBtn: '解码', decoding: '正在解码…', decodeOk: '✓ 已解码：', decodeFail: '解码失败，请核对 VIN 或手动填写型号',
@@ -102,7 +104,7 @@ localNote: '🔒 Sécurité : toutes les informations de cette page — y compri
 autoParse: 'Analyse automatique: lecture du permis dès l’ajout de la photo et décodage du NIV dès qu’il est complet (sinon, utilisez les boutons)',
 driver: 'Conducteur', vehicle: 'Véhicule', property: 'Propriété',
 surname: 'Nom de famille', firstname: 'Prénom', dob: 'Date de naissance', number: 'N° de permis', sex: 'Sexe', sexM: 'Homme', sexF: 'Femme',
-address: 'Adresse', city: 'Ville', postal: 'Code postal',
+address: 'Adresse', city: 'Ville', postal: 'Code postal', sameAddr: 'Même adresse que sur le permis',
 photo: 'Optionnel · Photo du permis : remplissage automatique (ou tapez à la main)', scanBtn: '📷 Lire le permis', scanning: 'Lecture en cours… ', scanOk: '✓ Rempli automatiquement — veuillez vérifier', scanFail: 'Numéro de permis non reconnu — reprenez la photo ou remplissez à la main', noPhoto: 'Choisissez d’abord la photo du permis',
 vin: 'NIV', model: 'Modèle', buyyear: 'Année d’achat', modelPh: 'ex. Corolla Cross', buyYearPh: 'ex. 2021',
 decodeBtn: 'Décoder', decoding: 'Décodage en cours…', decodeOk: '✓ Décodé: ', decodeFail: 'Décodage impossible — vérifiez le NIV ou saisissez le modèle',
@@ -117,7 +119,7 @@ localNote: '🔒 Security note: everything on this page — including your licen
 autoParse: 'Auto-parse: read the licence as soon as a photo is added, and decode the VIN as soon as it is complete (otherwise use the buttons)',
 driver: 'Driver', vehicle: 'Vehicle', property: 'Property',
 surname: 'Last name', firstname: 'First name', dob: 'Date of birth', number: 'Licence number', sex: 'Sex', sexM: 'Male', sexF: 'Female',
-address: 'Address', city: 'City', postal: 'Postal code',
+address: 'Address', city: 'City', postal: 'Postal code', sameAddr: 'Same address as on the licence',
 photo: 'Optional · Licence photo auto-fill (or just type it in)', scanBtn: '📷 Scan licence', scanning: 'Scanning… ', scanOk: '✓ Filled in automatically — please double-check', scanFail: 'Could not read the licence number — retake the photo or type it in', noPhoto: 'Choose a licence photo first',
 vin: 'VIN', model: 'Model', buyyear: 'Year purchased', modelPh: 'e.g. Corolla Cross', buyYearPh: 'e.g. 2021',
 decodeBtn: 'Decode', decoding: 'Decoding…', decodeOk: '✓ Decoded: ', decodeFail: 'Decode failed — check the VIN or type the model',
@@ -188,7 +190,29 @@ d.querySelector('.decbtn').addEventListener('click', function () { runDecode(d);
 return d;
 }
 function propCard() {
-return cardEl('property', '<div class="grid">' + PROP_FIELDS.map(function (f) { return fieldHtml(f[0], f[1], f[2]);}).join('') + '</div>');
+var d = cardEl('property', '<label class="sameaddr"><input type="checkbox" class="samecb"><span data-i18n="sameAddr"></span></label>' +
+'<div class="grid">' + PROP_FIELDS.map(function (f) { return fieldHtml(f[0], f[1], f[2]);}).join('') + '</div>');
+d.querySelector('.samecb').addEventListener('change', function () { syncProps();});
+return d;
+}
+function driverAddrCard() {
+var cards = document.querySelectorAll('.card[data-kind="driver"]');
+for (var i = 0; i < cards.length; i++) { if (val(cards[i], 'address')) return cards[i];}
+return cards[0] || null;
+}
+function copyAddrToProp(prop) {
+var src = driverAddrCard();
+if (!src) return;
+['address', 'city', 'postal'].forEach(function (k) {
+var inp = prop.querySelector('[data-k="' + k + '"]');
+if (inp) inp.value = val(src, k);
+});
+}
+function syncProps() {
+document.querySelectorAll('.card[data-kind="property"]').forEach(function (pc) {
+var cb = pc.querySelector('.samecb');
+if (cb && cb.checked) copyAddrToProp(pc);
+});
 }
 function addCard(kind) {
 var box = document.getElementById(kind === 'driver'? 'drivers': kind === 'vehicle'? 'vehicles': 'props');
@@ -304,6 +328,7 @@ if (k && rec[k] == null) rec[k] = f.value;
 if (parsed.number) rec.number = parsed.number;
 if (parsed.dob) rec.dob = parsed.dob;
 Object.keys(rec).forEach(function (k) { setField(card, k, rec[k]);});
+syncProps();
 st.textContent = t('scanOk');
 });
 }).catch(function () { st.textContent = t('scanFail'); st.className = 'status scanstatus err';});
@@ -366,6 +391,13 @@ b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'));}
 document.getElementById('addDriver').addEventListener('click', function () { addCard('driver');});
 document.getElementById('addVehicle').addEventListener('click', function () { addCard('vehicle');});
 document.getElementById('addProp').addEventListener('click', function () { addCard('property');});
+document.addEventListener('input', function (e) {
+var inp = e.target;
+if (!inp.getAttribute || !inp.getAttribute('data-k')) return;
+if (['address', 'city', 'postal'].indexOf(inp.getAttribute('data-k')) === -1) return;
+var card = inp.closest('.card');
+if (card && card.dataset.kind === 'driver') syncProps();
+});
 addCard('driver'); addCard('vehicle'); addCard('property');
 setLang('en');
 </script>
