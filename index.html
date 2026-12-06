@@ -15,39 +15,48 @@ h1 { font-size: 21px; margin: 4px 0 6px; color: #0b6e4f;}
 .langbar button.on { background: #0b6e4f; color: #fff; font-weight: 700;}
 .autop { display: flex; gap: 10px; align-items: flex-start; background: #eef5f1; border: 1px solid #0b6e4f; border-radius: 10px; padding: 11px 12px; margin-bottom: 16px; font-size: 14px; cursor: pointer;}
 .autop input { width: 20px; height: 20px; margin-top: 1px; accent-color: #0b6e4f; flex: none;}
-.sameaddr { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; margin-bottom: 10px; color: #0b6e4f; font-weight: 600;}
-.sameaddr input { width: 19px; height: 19px; accent-color: #0b6e4f; flex: none;}
-.fld.chkrow { display: flex; gap: 8px; align-items: center; cursor: pointer; padding: 2px 0;}
-.fld.chkrow input { width: 19px; height: 19px; padding: 0; border: none; background: none; margin: 0; accent-color: #0b6e4f; flex: none;}
-.fld.chkrow span { display: inline; margin-bottom: 0; font-size: 14px; color: #1c2b26;}
-.fld.chkrow.garagebox { background: #f4faf7; border: 1.5px dashed #7fae9c; border-radius: 10px; padding: 11px 12px;}
-.fld.chkrow.garagebox input { width: 22px; height: 22px;}
-.fld.chkrow.garagebox span { font-size: 15px; font-weight: 600; color: #0b6e4f;}
-.fld span.bathrow { display: flex; gap: 6px; align-items: center; margin-bottom: 0;}
-.fld span.bathrow input { flex: 1; min-width: 0;}
-.fld span.plus { display: inline; margin: 0; font-weight: 700;}
+.fld.samerow { background: #eef5f1; cursor: pointer;}
+.fld.samerow input { flex: none; width: 19px; height: 19px; accent-color: #0b6e4f; margin: auto 10px;}
+.fld.samerow span { flex: 1; font-size: 14px; color: #0b6e4f; font-weight: 600; display: flex; align-items: center; padding: 9px 8px 9px 0;}
+.fld.chkrow { cursor: pointer;}
+.fld.chkrow > span { order: 1; flex: 0 0 34%; background: #eef4f1; font-size: 13.5px; font-weight: 600; color: #33413a; padding: 10px 8px; display: flex; align-items: center; border-right: 1px solid #c9d2cc; margin: 0;}
+.fld.chkrow > input { order: 2; flex: none; width: 20px; height: 20px; accent-color: #0b6e4f; margin: auto 10px; padding: 0;}
+.fld.chkrow.garagebox { background: #f4faf7;}
+.fld.chkrow.garagebox > span { color: #0b6e4f;}
+.fld.chkrow.garagebox > input { width: 22px; height: 22px;}
+.fld > span.bathrow { flex: 1; display: flex; gap: 6px; align-items: center; padding: 5px 8px; min-width: 0;}
+.fld > span.bathrow input { flex: 1; min-width: 0; border: 1px solid #c8d4cf; border-radius: 6px; padding: 6px 8px;}
+.fld span.plus { font-weight: 700;}
 section { margin-bottom: 20px;}
 .card { background: #fff; border: 1px solid #dde5e1; border-radius: 12px; padding: 14px; margin-bottom: 10px;}
 .card h3 { margin: 0 0 10px; font-size: 16px; display: flex; justify-content: space-between; align-items: center;}
 .rm { border: 1px solid #c8d4cf; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: #8a2b1d;}
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px;}
-.fld { display: block; min-width: 0;}
-.fld.full { grid-column: 1 / -1;}
-.fld span { display: block; font-size: 13px; color: #5a6b64; margin-bottom: 4px;}
-.fld input,.fld select { width: 100%; max-width: 100%; min-width: 0; padding: 10px; border: 1px solid #c8d4cf; border-radius: 8px; font-size: 16px; background: #fff;}
+.ftab { border: 1px solid #c9d2cc; border-radius: 10px; overflow: hidden;}
+.fld { display: flex; align-items: stretch; flex-wrap: wrap; min-width: 0; border-bottom: 1px solid #c9d2cc; background: #fff;}
+.fld:last-child { border-bottom: none;}
+.fld:focus-within { background: #f7fbf9;}
+.fld > span:first-child { flex: 0 0 34%; background: #eef4f1; font-size: 13.5px; font-weight: 600; color: #33413a; padding: 10px 8px; display: flex; align-items: center; border-right: 1px solid #c9d2cc; margin: 0;}
+.fld > input,.fld > select { flex: 1; min-width: 0; border: none; border-radius: 0; background: transparent; padding: 10px 8px; font-size: 15.5px; color: #1c2b26; outline: none;}
+.fld .heatcustom { flex: 1 1 100%; border: none; border-top: 1px solid #e3eae6; background: transparent; padding: 10px 8px; font: inherit; font-size: 15.5px; outline: none; resize: none; overflow: hidden; line-height: 1.35;}
+.fld > textarea { flex: 1; min-width: 0; border: none; border-radius: 0; background: transparent; padding: 10px 8px; font: inherit; font-size: 15.5px; color: #1c2b26; outline: none; resize: none; overflow: hidden; line-height: 1.35;}
 input[type="date"] { min-width: 0;}
 @supports (-webkit-touch-callout: none) { input[type="date"] { -webkit-appearance: none; appearance: none; text-align: left;} }
-.fld input.warn { border-color: #c0392b; background: #fdf0ee;}
-.photob { border: 1.5px dashed #7fae9c; border-radius: 10px; padding: 10px; margin-top: 12px; background: #f4faf7;}
-.photob.fld span { color: #0b6e4f; font-weight: 600;}
+.fld input.warn { background: #fdf0ee; box-shadow: inset 0 0 0 1.5px #c0392b;}
+.fld.photorow > .photocell { flex: 1; min-width: 0; padding: 8px;}
+.photocell .photobox { border: 1.5px dashed #7fae9c; border-radius: 8px; padding: 9px; background: #f4faf7;}
+.photocell .photobox label { display: block; cursor: pointer;}
+.photocell input[type="file"] { max-width: 100%; font-size: 13.5px;}
 .status { font-size: 13px; margin-top: 7px; min-height: 16px; color: #34544a;}
 .status.err { color: #c0392b;}
-.vinrow { display: flex; gap: 8px;}
-.vinrow input { flex: 1; min-width: 0;}
+.vincell { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center;}
+.vinrow { display: flex; gap: 8px; align-items: center; padding-right: 8px;}
+.vinrow input { flex: 1; min-width: 0; border: none; background: transparent; padding: 10px 0 10px 8px; font-size: 15.5px; outline: none;}
+.vincell .status { padding: 0 8px 7px; margin-top: 0;}
 .add { width: 100%; padding: 11px; border: 1.5px dashed #0b6e4f; background: #eef5f1; color: #0b6e4f; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;}
 .scanbtn,.decbtn { padding: 9px 14px; border: 1px solid #0b6e4f; background: #0b6e4f; color: #fff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px;}
 .decbtn { margin-top: 0; flex: none;}
 #copyBtn { width: 100%; padding: 15px; border: none; background: #0b6e4f; color: #fff; border-radius: 10px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 6px;}
+#shareBtn { width: 100%; padding: 14px; border: none; background: #1a56db; color: #fff; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;}
 #copyMsg { text-align: center; color: #0b6e4f; font-weight: 600; margin-top: 10px; min-height: 20px; font-size: 15px;}
 #outText { width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #c8d4cf; border-radius: 8px; font-size: 13px; display: none;}
 .localnote { background: #eef5f1; border: 1px solid #0b6e4f; color: #0b6e4f; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.55; margin: 0 0 14px; }
@@ -85,6 +94,7 @@ input[type="date"] { min-width: 0;}
 </section>
 
 <button type="button" id="copyBtn" data-i18n="copy"></button>
+<button type="button" id="shareBtn" data-i18n="shareFile" style="display:none"></button>
 <div id="copyMsg"></div>
 <textarea id="outText" rows="12" readonly></textarea>
 <p class="priv" data-i18n="priv"></p>
@@ -113,7 +123,7 @@ vin: 'VIN（车辆识别号）', model: '型号', buyyear: '购买年份', model
 decodeBtn: '解码', decoding: '正在解码…', decodeOk: '✓ 已解码：', decodeFail: '解码失败，请核对 VIN 或手动填写型号',
 heating: '供暖方式', oiltank: '油箱年份', roof: '房顶年份', mortgage: '贷款银行', mortgageAddr: '贷款银行地址',
 addDriver: '+ 再加一位驾驶员', addVehicle: '+ 再加一辆车', addProp: '+ 再加一处房产', remove: '删除',
-copy: '📋 复制我的资料', copied: '✓ 已复制！请粘贴到消息里发给经纪人。', copyManual: '请长按下面文本框，全选并复制，然后发给经纪人：',
+copy: '📋 复制我的资料', shareFile: '📤 分享表格文件', copied: '✓ 已复制！请粘贴到消息里发给经纪人。', copyManual: '请长按下面文本框，全选并复制，然后发给经纪人：',
 head: '',
 priv: '只有您点「复制」并亲自发送的文字会到达经纪人。' },
 fr: { title: 'CourtiaQC · Informations client', sub: 'Remplissez ce formulaire, puis touchez « Copier » et collez le texte dans un message à votre courtier. Le permis peut être lu par photo et le véhicule décodé par son NIV.',
@@ -133,7 +143,7 @@ vin: 'NIV', model: 'Modèle', buyyear: 'Année d’achat', modelPh: 'ex. Corolla
 decodeBtn: 'Décoder', decoding: 'Décodage en cours…', decodeOk: '✓ Décodé: ', decodeFail: 'Décodage impossible — vérifiez le NIV ou saisissez le modèle',
 heating: 'Mode de chauffage', oiltank: 'Année du réservoir d’huile', roof: 'Année de la toiture', mortgage: 'Créancier hypothécaire', mortgageAddr: 'Adresse du créancier',
 addDriver: '+ Ajouter un conducteur', addVehicle: '+ Ajouter un véhicule', addProp: '+ Ajouter une propriété', remove: 'Retirer',
-copy: '📋 Copier mes informations', copied: '✓ Copié! Collez le texte dans un message à votre courtier.', copyManual: 'Touchez longuement le texte ci-dessous, tout sélectionner, copier, puis envoyez-le à votre courtier:',
+copy: '📋 Copier mes informations', shareFile: '📤 Partager le tableau', copied: '✓ Copié! Collez le texte dans un message à votre courtier.', copyManual: 'Touchez longuement le texte ci-dessous, tout sélectionner, copier, puis envoyez-le à votre courtier:',
 head: '',
 priv: 'Seul le texte que vous copiez et envoyez vous-même parvient à votre courtier.' },
 en: { title: 'CourtiaQC · Client information', sub: 'Fill in this form, then tap “Copy” and paste the text into a message to your broker. Your licence can be read from a photo and your vehicle decoded from its VIN.',
@@ -153,7 +163,7 @@ vin: 'VIN', model: 'Model', buyyear: 'Year purchased', modelPh: 'e.g. Corolla Cr
 decodeBtn: 'Decode', decoding: 'Decoding…', decodeOk: '✓ Decoded: ', decodeFail: 'Decode failed — check the VIN or type the model',
 heating: 'Heating', oiltank: 'Oil tank year', roof: 'Roof year', mortgage: 'Mortgage lender', mortgageAddr: 'Mortgage lender address',
 addDriver: '+ Add a driver', addVehicle: '+ Add a vehicle', addProp: '+ Add a property', remove: 'Remove',
-copy: '📋 Copy my information', copied: '✓ Copied! Paste the text into a message to your broker.', copyManual: 'Long-press the text below, select all and copy, then send it to your broker:',
+copy: '📋 Copy my information', shareFile: '📤 Share spreadsheet', copied: '✓ Copied! Paste the text into a message to your broker.', copyManual: 'Long-press the text below, select all and copy, then send it to your broker:',
 head: '[Client information]',
 priv: 'Only the text you copy and send yourself reaches your broker.' }
 };
@@ -187,7 +197,7 @@ return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="bathrooms
 if (k === 'heating') {
 return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="heating"></span>' +
 '<select data-k="heating" data-opts="heating"><option value=""></option></select>' +
-'<input data-k="heatingCustom" type="text" autocomplete="off" data-i18n-ph="heatingCustomPh" style="display:none;margin-top:6px"></label>';
+'<textarea class="heatcustom" data-k="heatingCustom" rows="1" autocomplete="off" data-i18n-ph="heatingCustomPh" style="display:none"></textarea></label>';
 }
 if (type === 'sex' || type.indexOf('sel:') === 0) {
 var grp = type === 'sex'? 'sex': type.slice(4);
@@ -201,6 +211,11 @@ return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="' + k + '
 if (type === 'chk') {
 return '<label class="fld chkrow' + (k === 'garage'? ' garagebox': '') + (full? ' full': '') + '"><input type="checkbox" data-k="' + k + '"><span data-i18n="' + k + '"></span></label>';
 }
+var LONG_KEYS = ['address', 'owner', 'model', 'mortgage', 'mortgageAddr'];
+if (LONG_KEYS.indexOf(k) >= 0) {
+return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="' + k + '"></span>' +
+'<textarea data-k="' + k + '" rows="1" autocomplete="off"' + (k === 'model'? ' data-i18n-ph="modelPh"': '') + '></textarea></label>';
+}
 return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="' + k + '"></span>' +
 '<input data-k="' + k + '" type="' + (type || 'text') + '" autocomplete="off"' +
 (k === 'model'? ' data-i18n-ph="modelPh"': '') + (k === 'buyyear'? ' data-i18n-ph="buyYearPh" inputmode="numeric"': '') + (['annualKm', 'cnYears', 'qcYears'].indexOf(k) >= 0? ' inputmode="numeric"': '') + '></label>';
@@ -213,11 +228,11 @@ d.querySelector('.rm').addEventListener('click', function () { d.remove(); renum
 return d;
 }
 function driverCard() {
-var html = '<div class="grid">' + DRIVER_FIELDS.map(function (f) { return fieldHtml(f[0], f[1], f[2]);}).join('') + '</div>' +
-'<div class="photob"><label class="fld"><span data-i18n="photo"></span>' +
-'<input type="file" accept="image/*" class="licfile"></label>' +
+var html = '<div class="ftab">' + DRIVER_FIELDS.map(function (f) { return fieldHtml(f[0], f[1], f[2]);}).join('') +
+'<div class="fld photorow"><span data-i18n="photo"></span><div class="photocell"><div class="photobox">' +
+'<label><input type="file" accept="image/*" class="licfile"></label>' +
 '<button type="button" class="scanbtn" data-i18n="scanBtn"></button>' +
-'<div class="status scanstatus"></div></div>';
+'<div class="status scanstatus"></div></div></div></div></div>';
 var d = cardEl('driver', html);
 var fileInp = d.querySelector('.licfile');
 fileInp.addEventListener('change', function () {
@@ -227,11 +242,11 @@ d.querySelector('.scanbtn').addEventListener('click', function () { runScan(d);}
 return d;
 }
 function vehicleCard() {
-var html = '<label class="fld"><span data-i18n="vin"></span>' +
-'<span class="vinrow"><input data-k="vin" type="text" autocomplete="off" spellcheck="false" style="text-transform:uppercase">' +
-'<button type="button" class="decbtn" data-i18n="decodeBtn"></button></span></label>' +
-'<div class="status vinstatus"></div>' +
-'<div class="grid" style="margin-top:10px">' + VEHICLE_FIELDS.map(function (f) { return fieldHtml(f[0], f[1], f[2]);}).join('') + '</div>';
+var html = '<div class="ftab"><label class="fld"><span data-i18n="vin"></span>' +
+'<span class="vincell"><span class="vinrow"><input data-k="vin" type="text" autocomplete="off" spellcheck="false" style="text-transform:uppercase">' +
+'<button type="button" class="decbtn" data-i18n="decodeBtn"></button></span>' +
+'<span class="status vinstatus"></span></span></label>' +
+VEHICLE_FIELDS.map(function (f) { return fieldHtml(f[0], f[1], f[2]);}).join('') + '</div>';
 var d = cardEl('vehicle', html);
 var vinInp = d.querySelector('[data-k="vin"]');
 vinInp.addEventListener('input', function () {
@@ -243,8 +258,8 @@ d.querySelector('.decbtn').addEventListener('click', function () { runDecode(d);
 return d;
 }
 function propCard() {
-var d = cardEl('property', '<label class="sameaddr"><input type="checkbox" class="samecb"><span data-i18n="sameAddr"></span></label>' +
-'<div class="grid">' + PROP_FIELDS.map(function (f) { return fieldHtml(f[0], f[1], f[2]);}).join('') + '</div>');
+var d = cardEl('property', '<div class="ftab"><label class="fld samerow"><input type="checkbox" class="samecb"><span data-i18n="sameAddr"></span></label>' +
+PROP_FIELDS.map(function (f) { return fieldHtml(f[0], f[1], f[2]);}).join('') + '</div>');
 d.querySelector('.samecb').addEventListener('change', function () { syncProps();});
 var hsel = d.querySelector('select[data-k="heating"]');
 var hcust = d.querySelector('[data-k="heatingCustom"]');
@@ -269,6 +284,7 @@ function syncProps() {
 document.querySelectorAll('.card[data-kind="property"]').forEach(function (pc) {
 var cb = pc.querySelector('.samecb');
 if (cb && cb.checked) copyAddrToProp(pc);
+fitAreas(pc);
 });
 }
 function addCard(kind) {
@@ -363,12 +379,15 @@ ctx.rotate(deg * Math.PI / 180);
 ctx.drawImage(src, -src.width / 2, -src.height / 2);
 return c;
 }
+function fitArea(ta) { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 3) + 'px';}
+function fitAreas(root) { (root || document).querySelectorAll('textarea').forEach(fitArea);}
 function setField(card, k, v) {
 if (v == null || v === '') return;
 var inp = card.querySelector('[data-k="' + k + '"]');
 if (!inp) return;
 if (k === 'sex') { inp.selectedIndex = v === '男'? 1: v === '女'? 2: inp.selectedIndex; return;}
 inp.value = v;
+if (inp.tagName === 'TEXTAREA') fitArea(inp);
 }
 function runScan(card) {
 var st = card.querySelector('.scanstatus');
@@ -429,10 +448,12 @@ if (!inp) return '';
 if (inp.type === 'checkbox') return inp.checked? t('optYes'): t('optNo');
 if (k === 'heating' && inp.selectedIndex - 1 === SELECTS.heating.length - 1) {
 var cust = card.querySelector('[data-k="heatingCustom"]');
-var cv = cust? String(cust.value || '').trim(): '';
+var cv = cust? String(cust.value || '').replace(/\s*\n\s*/g, ' ').trim(): '';
 return cv || String(inp.value || '').trim();
 }
-return String(inp.value || '').trim();
+var v = String(inp.value || '');
+if (inp.tagName === 'TEXTAREA') v = v.replace(/\s*\n\s*/g, ' ');
+return v.trim();
 }
 function serialize() {
 var lines = [t('head')];
@@ -451,6 +472,105 @@ block('vehicle', ['vin', 'model', 'buyyear', 'vehcond', 'usage', 'annualKm']);
 block('property', ['owner', 'buydate', 'address', 'city', 'postal', 'area', 'bathrooms', 'heating', 'oiltank', 'roof', 'rooftype', 'elecMat', 'elecYear', 'plumbMat', 'plumbYear', 'garage', 'mortgage', 'mortgageAddr']);
 return lines.join('\n');
 }
+
+function collectRows() {
+var out = [];
+function block(kind, fields) {
+document.querySelectorAll('.card[data-kind="' + kind + '"]').forEach(function (c, i) {
+var sec = '— ' + t(kind) + ' ' + (i + 1) + ' —';
+var rows = [];
+fields.forEach(function (k) {
+var v = val(c, k);
+if (v) rows.push([t(k), v]);
+});
+if (rows.length) { out.push([sec, '']); rows.forEach(function (r) { out.push(r); }); }
+});
+}
+block('driver', ['surname', 'firstname', 'dob', 'number', 'sex', 'address', 'city', 'postal', 'cnYears', 'qcYears', 'demerit', 'telematics']);
+block('vehicle', ['vin', 'model', 'buyyear', 'vehcond', 'usage', 'annualKm']);
+block('property', ['owner', 'buydate', 'address', 'city', 'postal', 'area', 'bathrooms', 'heating', 'oiltank', 'roof', 'rooftype', 'elecMat', 'elecYear', 'plumbMat', 'plumbYear', 'garage', 'mortgage', 'mortgageAddr']);
+return out;
+}
+var CRC_TABLE = null;
+function crc32(bytes) {
+if (!CRC_TABLE) {
+CRC_TABLE = [];
+for (var n = 0; n < 256; n++) {
+var c = n;
+for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+CRC_TABLE[n] = c >>> 0;
+}
+}
+var crc = 0xFFFFFFFF;
+for (var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function zipStore(files) {
+var enc = new TextEncoder();
+var chunks = [], central = [], offset = 0;
+function u16(n) { return [n & 0xFF, (n >>> 8) & 0xFF]; }
+function u32(n) { return [n & 0xFF, (n >>> 8) & 0xFF, (n >>> 16) & 0xFF, (n >>> 24) & 0xFF]; }
+files.forEach(function (f) {
+var name = enc.encode(f.name), data = enc.encode(f.content), crc = crc32(data);
+var local = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+chunks.push(new Uint8Array(local), name, data);
+central.push({ name: name, crc: crc, size: data.length, offset: offset });
+offset += local.length + name.length + data.length;
+});
+var cdStart = offset;
+central.forEach(function (e) {
+var rec = [].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(e.crc), u32(e.size), u32(e.size), u16(e.name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(e.offset));
+chunks.push(new Uint8Array(rec), e.name);
+offset += rec.length + e.name.length;
+});
+var end = [].concat(u32(0x06054b50), u16(0), u16(0), u16(central.length), u16(central.length), u32(offset - cdStart), u32(cdStart), u16(0));
+chunks.push(new Uint8Array(end));
+var total = 0;
+chunks.forEach(function (c) { total += c.length; });
+var out = new Uint8Array(total), pos = 0;
+chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+return out;
+}
+function xmlEsc(x) {
+return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function buildXlsxBytes() {
+var rows = collectRows();
+var sr = '';
+rows.forEach(function (r, i) {
+var rn = i + 1;
+sr += '<row r="' + rn + '"><c r="A' + rn + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(r[0]) + '</t></is></c><c r="B' + rn + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(r[1]) + '</t></is></c></row>';
+});
+var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="30"/><col min="2" max="2" width="64"/></cols><sheetData>' + sr + '</sheetData></worksheet>';
+var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>';
+var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Client" sheetId="1" r:id="rId1"/></sheets></workbook>';
+var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>';
+return zipStore([
+{ name: '[Content_Types].xml', content: ct },
+{ name: '_rels/.rels', content: rels },
+{ name: 'xl/workbook.xml', content: wb },
+{ name: 'xl/_rels/workbook.xml.rels', content: wbRels },
+{ name: 'xl/worksheets/sheet1.xml', content: sheet }
+]);
+}
+function buildXlsxBlob() {
+return new Blob([buildXlsxBytes()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+var shareBtn = document.getElementById('shareBtn');
+function shareSupported() {
+try {
+if (!navigator.canShare || !navigator.share) return false;
+var probe = new File([new Blob(['x'])], 'probe.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+return navigator.canShare({ files: [probe] });
+} catch (e) { return false; }
+}
+if (shareSupported()) shareBtn.style.display = 'block';
+shareBtn.addEventListener('click', function () {
+var name = 'client-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+var file = new File([buildXlsxBlob()], name, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+navigator.share({ files: [file], title: t('head') }).catch(function () {});
+});
 document.getElementById('copyBtn').addEventListener('click', function () {
 var text = serialize();
 var msg = document.getElementById('copyMsg');
@@ -469,6 +589,9 @@ b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'));}
 document.getElementById('addDriver').addEventListener('click', function () { addCard('driver');});
 document.getElementById('addVehicle').addEventListener('click', function () { addCard('vehicle');});
 document.getElementById('addProp').addEventListener('click', function () { addCard('property');});
+document.addEventListener('input', function (e) {
+if (e.target.tagName === 'TEXTAREA') fitArea(e.target);
+});
 document.addEventListener('input', function (e) {
 var inp = e.target;
 if (!inp.getAttribute || !inp.getAttribute('data-k')) return;
