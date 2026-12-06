@@ -57,6 +57,9 @@ input[type="date"] { min-width: 0;}
 .decbtn { margin-top: 0; flex: none;}
 #copyBtn { width: 100%; padding: 15px; border: none; background: #0b6e4f; color: #fff; border-radius: 10px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 6px;}
 #shareBtn { width: 100%; padding: 14px; border: none; background: #1a56db; color: #fff; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;}
+.req { color: #b3261e; margin-left: 2px; }
+.fld.reqerr { background: #fdf0ef; }
+.fld.reqerr > span { background: #fbe3e1; color: #b3261e; }
 #copyMsg { text-align: center; color: #0b6e4f; font-weight: 600; margin-top: 10px; min-height: 20px; font-size: 15px;}
 #outText { width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #c8d4cf; border-radius: 8px; font-size: 13px; display: none;}
 .localnote { background: #eef5f1; border: 1px solid #0b6e4f; color: #0b6e4f; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.55; margin: 0 0 14px; }
@@ -77,6 +80,14 @@ input[type="date"] { min-width: 0;}
 </div>
 
 <label class="autop"><input type="checkbox" id="autoParse" checked><span data-i18n="autoParse"></span></label>
+
+<section>
+<div class="ftab">
+<label class="fld"><span><span data-i18n="clientName"></span><span class="req">*</span></span><input id="clientName" type="text" autocomplete="name"></label>
+<label class="fld"><span data-i18n="clientEmail"></span><input id="clientEmail" type="email" autocomplete="email"></label>
+<label class="fld"><span data-i18n="clientPhone"></span><input id="clientPhone" type="tel" autocomplete="tel"></label>
+</div>
+</section>
 
 <section>
 <div id="drivers"></div>
@@ -108,7 +119,7 @@ input[type="date"] { min-width: 0;}
 var L = {
 zh: { title: 'CourtiaQC · 客户资料', sub: '请填写下面的表格，然后点「复制」，把文字粘贴到发给经纪人的消息里即可。驾照可以拍照自动识别，车辆可以凭 VIN 自动解码。',
 langZh: '中文', langFr: '法语', langEn: '英语',
-introNote: '请尽量填写所有信息；如果不确定，可以空着——所有信息都不是必填的。', localNote: '🔒 安全提示：本页所有信息（包括驾照照片）都在您的设备上本地处理，不会上传到任何服务器，没有安全问题。',
+introNote: '请尽量填写所有信息；如果不确定，可以空着——只有客户姓名是必填的。', clientName: '客户姓名', clientEmail: '邮箱', clientPhone: '电话', nameRequired: '请先填写客户姓名（必填）', localNote: '🔒 安全提示：本页所有信息（包括驾照照片）都在您的设备上本地处理，不会上传到任何服务器，没有安全问题。',
 autoParse: '自动解析：上传驾照照片后自动识别，输入完整 VIN 后自动解码（不勾选时，点按钮手动解析）',
 driver: '驾驶员', vehicle: '车辆', property: '房产',
 surname: '姓', firstname: '名', dob: '出生日期', number: '驾照号', sex: '性别', sexM: '男', sexF: '女',
@@ -128,7 +139,7 @@ head: '',
 priv: '只有您点「复制」并亲自发送的文字会到达经纪人。' },
 fr: { title: 'CourtiaQC · Informations client', sub: 'Remplissez ce formulaire, puis touchez « Copier » et collez le texte dans un message à votre courtier. Le permis peut être lu par photo et le véhicule décodé par son NIV.',
 langZh: 'Chinois', langFr: 'Français', langEn: 'Anglais',
-introNote: 'Veuillez remplir le plus d’informations possible. Si vous n’êtes pas sûr, laissez le champ vide — rien n’est obligatoire.', localNote: '🔒 Sécurité : toutes les informations de cette page — y compris la photo de votre permis — sont traitées localement sur votre appareil et ne sont envoyées à aucun serveur. Aucun souci de sécurité.',
+introNote: 'Veuillez remplir le plus d’informations possible. Si vous n’êtes pas sûr, laissez le champ vide — seul le nom du client est obligatoire.', clientName: 'Nom du client', clientEmail: 'Courriel', clientPhone: 'Téléphone', nameRequired: 'Veuillez d’abord inscrire le nom du client (obligatoire)', localNote: '🔒 Sécurité : toutes les informations de cette page — y compris la photo de votre permis — sont traitées localement sur votre appareil et ne sont envoyées à aucun serveur. Aucun souci de sécurité.',
 autoParse: 'Analyse automatique: lecture du permis dès l’ajout de la photo et décodage du NIV dès qu’il est complet (sinon, utilisez les boutons)',
 driver: 'Conducteur', vehicle: 'Véhicule', property: 'Propriété',
 surname: 'Nom de famille', firstname: 'Prénom', dob: 'Date de naissance', number: 'N° de permis', sex: 'Sexe', sexM: 'Homme', sexF: 'Femme',
@@ -148,7 +159,7 @@ head: '',
 priv: 'Seul le texte que vous copiez et envoyez vous-même parvient à votre courtier.' },
 en: { title: 'CourtiaQC · Client information', sub: 'Fill in this form, then tap “Copy” and paste the text into a message to your broker. Your licence can be read from a photo and your vehicle decoded from its VIN.',
 langZh: 'Chinese', langFr: 'French', langEn: 'English',
-introNote: 'Please fill in as much information as you can. If you are not sure about something, just leave it blank — nothing is mandatory.', localNote: '🔒 Security note: everything on this page — including your licence photo — is processed locally on your device and is never uploaded to any server. There are no security concerns.',
+introNote: 'Please fill in as much information as you can. If you are not sure about something, just leave it blank — only the client name is required.', clientName: 'Client name', clientEmail: 'Email', clientPhone: 'Phone', nameRequired: 'Please enter the client name first (required)', localNote: '🔒 Security note: everything on this page — including your licence photo — is processed locally on your device and is never uploaded to any server. There are no security concerns.',
 autoParse: 'Auto-parse: read the licence as soon as a photo is added, and decode the VIN as soon as it is complete (otherwise use the buttons)',
 driver: 'Driver', vehicle: 'Vehicle', property: 'Property',
 surname: 'Last name', firstname: 'First name', dob: 'Date of birth', number: 'Licence number', sex: 'Sex', sexM: 'Male', sexF: 'Female',
@@ -455,8 +466,19 @@ var v = String(inp.value || '');
 if (inp.tagName === 'TEXTAREA') v = v.replace(/\s*\n\s*/g, ' ');
 return v.trim();
 }
+function clientInfo() {
+return {
+name: String(document.getElementById('clientName').value || '').trim(),
+email: String(document.getElementById('clientEmail').value || '').trim(),
+phone: String(document.getElementById('clientPhone').value || '').trim()
+};
+}
 function serialize() {
 var lines = [t('head')];
+var ci = clientInfo();
+if (ci.name) lines.push(t('clientName') + '：' + ci.name);
+if (ci.email) lines.push(t('clientEmail') + '：' + ci.email);
+if (ci.phone) lines.push(t('clientPhone') + '：' + ci.phone);
 function block(kind, fields) {
 document.querySelectorAll('.card[data-kind="' + kind + '"]').forEach(function (c, i) {
 var rows = [];
@@ -475,6 +497,10 @@ return lines.join('\n');
 
 function collectRows() {
 var out = [];
+var ci = clientInfo();
+if (ci.name) out.push([t('clientName'), ci.name]);
+if (ci.email) out.push([t('clientEmail'), ci.email]);
+if (ci.phone) out.push([t('clientPhone'), ci.phone]);
 function block(kind, fields) {
 document.querySelectorAll('.card[data-kind="' + kind + '"]').forEach(function (c, i) {
 var sec = '— ' + t(kind) + ' ' + (i + 1) + ' —';
@@ -566,12 +592,32 @@ return navigator.canShare({ files: [probe] });
 } catch (e) { return false; }
 }
 if (shareSupported()) shareBtn.style.display = 'block';
+function shareFileName() {
+var n = clientInfo().name.replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
+if (!n) return '';
+return n + '-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+}
+function requireName() {
+var inp = document.getElementById('clientName');
+if (String(inp.value || '').trim()) return true;
+var row = inp.closest('.fld');
+if (row) row.classList.add('reqerr');
+document.getElementById('copyMsg').textContent = t('nameRequired');
+try { inp.scrollIntoView({ block: 'center' }); } catch (e) {}
+inp.focus();
+return false;
+}
+document.getElementById('clientName').addEventListener('input', function (e) {
+var row = e.target.closest('.fld');
+if (row) row.classList.remove('reqerr');
+});
 shareBtn.addEventListener('click', function () {
-var name = 'client-' + new Date().toISOString().slice(0, 10) + '.xlsx';
-var file = new File([buildXlsxBlob()], name, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+if (!requireName()) return;
+var file = new File([buildXlsxBlob()], shareFileName(), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 navigator.share({ files: [file], title: t('head') }).catch(function () {});
 });
 document.getElementById('copyBtn').addEventListener('click', function () {
+if (!requireName()) return;
 var text = serialize();
 var msg = document.getElementById('copyMsg');
 function fallback() {
