@@ -20,6 +20,9 @@ h1 { font-size: 21px; margin: 4px 0 6px; color: #0b6e4f;}
 .fld.chkrow { display: flex; gap: 8px; align-items: center; cursor: pointer; padding: 2px 0;}
 .fld.chkrow input { width: 19px; height: 19px; padding: 0; border: none; background: none; margin: 0; accent-color: #0b6e4f; flex: none;}
 .fld.chkrow span { display: inline; margin-bottom: 0; font-size: 14px; color: #1c2b26;}
+.fld.chkrow.garagebox { background: #f4faf7; border: 1.5px dashed #7fae9c; border-radius: 10px; padding: 11px 12px;}
+.fld.chkrow.garagebox input { width: 22px; height: 22px;}
+.fld.chkrow.garagebox span { font-size: 15px; font-weight: 600; color: #0b6e4f;}
 .fld span.bathrow { display: flex; gap: 6px; align-items: center; margin-bottom: 0;}
 .fld span.bathrow input { flex: 1; min-width: 0;}
 .fld span.plus { display: inline; margin: 0; font-weight: 700;}
@@ -106,7 +109,7 @@ address: '地址', city: '城市', postal: '邮编', sameAddr: '与驾照地址�
 photo: '可选 · 驾照照片自动填写（不想拍可直接打字）', scanBtn: '📷 识别驾照', scanning: '正在识别… ', scanOk: '✓ 已自动填入，请核对一遍', scanFail: '没识别出驾照号，请重拍或手动填写', noPhoto: '请先选择驾照照片',
 vin: 'VIN（车辆识别号）', model: '型号', buyyear: '购买年份', modelPh: '例如 Corolla Cross', buyYearPh: '例如 2021',
 decodeBtn: '解码', decoding: '正在解码…', decodeOk: '✓ 已解码：', decodeFail: '解码失败，请核对 VIN 或手动填写型号',
-heating: '供暖方式', oiltank: '油箱年份', roof: '房顶年份', mortgage: '贷款银行',
+heating: '供暖方式', oiltank: '油箱年份', roof: '房顶年份', mortgage: '贷款银行', mortgageAddr: '贷款银行地址',
 addDriver: '+ 再加一位驾驶员', addVehicle: '+ 再加一辆车', addProp: '+ 再加一处房产', remove: '删除',
 copy: '📋 复制我的资料', copied: '✓ 已复制！请粘贴到消息里发给经纪人。', copyManual: '请长按下面文本框，全选并复制，然后发给经纪人：',
 head: '',
@@ -126,7 +129,7 @@ address: 'Adresse', city: 'Ville', postal: 'Code postal', sameAddr: 'Même adres
 photo: 'Optionnel · Photo du permis : remplissage automatique (ou tapez à la main)', scanBtn: '📷 Lire le permis', scanning: 'Lecture en cours… ', scanOk: '✓ Rempli automatiquement — veuillez vérifier', scanFail: 'Numéro de permis non reconnu — reprenez la photo ou remplissez à la main', noPhoto: 'Choisissez d’abord la photo du permis',
 vin: 'NIV', model: 'Modèle', buyyear: 'Année d’achat', modelPh: 'ex. Corolla Cross', buyYearPh: 'ex. 2021',
 decodeBtn: 'Décoder', decoding: 'Décodage en cours…', decodeOk: '✓ Décodé: ', decodeFail: 'Décodage impossible — vérifiez le NIV ou saisissez le modèle',
-heating: 'Mode de chauffage', oiltank: 'Année du réservoir d’huile', roof: 'Année de la toiture', mortgage: 'Créancier hypothécaire',
+heating: 'Mode de chauffage', oiltank: 'Année du réservoir d’huile', roof: 'Année de la toiture', mortgage: 'Créancier hypothécaire', mortgageAddr: 'Adresse du créancier',
 addDriver: '+ Ajouter un conducteur', addVehicle: '+ Ajouter un véhicule', addProp: '+ Ajouter une propriété', remove: 'Retirer',
 copy: '📋 Copier mes informations', copied: '✓ Copié! Collez le texte dans un message à votre courtier.', copyManual: 'Touchez longuement le texte ci-dessous, tout sélectionner, copier, puis envoyez-le à votre courtier:',
 head: '',
@@ -146,7 +149,7 @@ address: 'Address', city: 'City', postal: 'Postal code', sameAddr: 'Same address
 photo: 'Optional · Licence photo auto-fill (or just type it in)', scanBtn: '📷 Scan licence', scanning: 'Scanning… ', scanOk: '✓ Filled in automatically — please double-check', scanFail: 'Could not read the licence number — retake the photo or type it in', noPhoto: 'Choose a licence photo first',
 vin: 'VIN', model: 'Model', buyyear: 'Year purchased', modelPh: 'e.g. Corolla Cross', buyYearPh: 'e.g. 2021',
 decodeBtn: 'Decode', decoding: 'Decoding…', decodeOk: '✓ Decoded: ', decodeFail: 'Decode failed — check the VIN or type the model',
-heating: 'Heating', oiltank: 'Oil tank year', roof: 'Roof year', mortgage: 'Mortgage lender',
+heating: 'Heating', oiltank: 'Oil tank year', roof: 'Roof year', mortgage: 'Mortgage lender', mortgageAddr: 'Mortgage lender address',
 addDriver: '+ Add a driver', addVehicle: '+ Add a vehicle', addProp: '+ Add a property', remove: 'Remove',
 copy: '📋 Copy my information', copied: '✓ Copied! Paste the text into a message to your broker.', copyManual: 'Long-press the text below, select all and copy, then send it to your broker:',
 head: '[Client information]',
@@ -160,16 +163,16 @@ var DRIVER_FIELDS = [
 ['sex', 'sex', 0], ['address', '', 1], ['city', '', 0], ['postal', '', 0],
 ['cnYears', 'number', 0], ['qcYears', 'number', 0], ['demerit', 'sel:yesno', 0], ['telematics', 'chk', 1]
 ];
-var VEHICLE_FIELDS = [['model', '', 0], ['buyyear', 'number', 0], ['vehcond', 'sel:vehcond', 0], ['usage', 'sel:usage', 0], ['annualKm', 'number', 0]];
+var VEHICLE_FIELDS = [['model', '', 0], ['buyyear', 'year', 0], ['vehcond', 'sel:vehcond', 0], ['usage', 'sel:usage', 0], ['annualKm', 'number', 0]];
 var PROP_FIELDS = [
 ['owner', '', 0], ['buydate', 'date', 0],
 ['address', '', 1], ['city', '', 0], ['postal', '', 0],
 ['area', 'number', 0], ['bathrooms', 'bath', 0],
-['heating', 'sel:heating', 0], ['oiltank', 'number', 0],
-['roof', 'number', 0], ['rooftype', 'sel:rooftype', 0],
-['elecMat', 'sel:elec', 0], ['elecYear', 'number', 0],
-['plumbMat', 'sel:plumb', 0], ['plumbYear', 'number', 0],
-['garage', 'chk', 1], ['mortgage', '', 1]
+['heating', 'sel:heating', 0], ['oiltank', 'year', 0],
+['roof', 'year', 0], ['rooftype', 'sel:rooftype', 0],
+['elecMat', 'sel:elec', 0], ['elecYear', 'year', 0],
+['plumbMat', 'sel:plumb', 0], ['plumbYear', 'year', 0],
+['garage', 'chk', 1], ['mortgage', '', 1], ['mortgageAddr', '', 1]
 ];
 var SELECTS = { sex: ['sexM', 'sexF'], yesno: ['optNo', 'optYes'], vehcond: ['condNew', 'condUsed', 'condDemo'], usage: ['usePleasure', 'useCommute', 'useBusiness'], heating: ['heatElec', 'heatOil', 'heatGas', 'heatPump', 'heatWood', 'heatDual', 'heatGeo', 'heatOther'], rooftype: ['roofFlat', 'roofSloped'], elec: ['elecCopper', 'elecAlu', 'elecKnob'], plumb: ['plumbCopper', 'plumbPex', 'plumbPvc', 'plumbGalv', 'plumbLead']};
 var LABEL2KEY = { '驾照号': 'number', '出生日期': 'dob', '姓': 'surname', '名': 'firstname', '地址': 'address', '城市': 'city', '邮编': 'postal', '性别': 'sex'};
@@ -189,8 +192,12 @@ var grp = type === 'sex'? 'sex': type.slice(4);
 return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="' + k + '"></span>' +
 '<select data-k="' + k + '" data-opts="' + grp + '"><option value=""></option></select></label>';
 }
+if (type === 'year') {
+return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="' + k + '"></span>' +
+'<select data-k="' + k + '" data-years="1"><option value=""></option></select></label>';
+}
 if (type === 'chk') {
-return '<label class="fld chkrow' + (full? ' full': '') + '"><input type="checkbox" data-k="' + k + '"><span data-i18n="' + k + '"></span></label>';
+return '<label class="fld chkrow' + (k === 'garage'? ' garagebox': '') + (full? ' full': '') + '"><input type="checkbox" data-k="' + k + '"><span data-i18n="' + k + '"></span></label>';
 }
 return '<label class="fld' + (full? ' full': '') + '"><span data-i18n="' + k + '"></span>' +
 '<input data-k="' + k + '" type="' + (type || 'text') + '" autocomplete="off"' +
@@ -282,6 +289,14 @@ c.querySelector('.rm').style.visibility = cards.length === 1? 'hidden': '';
 function applyLangTo(root) {
 root.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n'));});
 root.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph'));});
+root.querySelectorAll('select[data-years]').forEach(function (sel) {
+var cur = sel.selectedIndex;
+var now = new Date().getFullYear();
+var yh = '<option value=""></option>';
+for (var y = now; y >= 1950; y--) yh += '<option>' + y + '</option>';
+sel.innerHTML = yh;
+sel.selectedIndex = cur;
+});
 root.querySelectorAll('select[data-opts]').forEach(function (sel) {
 var cur = sel.selectedIndex;
 var keys = SELECTS[sel.getAttribute('data-opts')] || [];
@@ -431,7 +446,7 @@ if (rows.length) { lines.push('— ' + t(kind) + ' ' + (i + 1) + ' —'); lines.
 }
 block('driver', ['surname', 'firstname', 'dob', 'number', 'sex', 'address', 'city', 'postal', 'cnYears', 'qcYears', 'demerit', 'telematics']);
 block('vehicle', ['vin', 'model', 'buyyear', 'vehcond', 'usage', 'annualKm']);
-block('property', ['owner', 'buydate', 'address', 'city', 'postal', 'area', 'bathrooms', 'heating', 'oiltank', 'roof', 'rooftype', 'elecMat', 'elecYear', 'plumbMat', 'plumbYear', 'garage', 'mortgage']);
+block('property', ['owner', 'buydate', 'address', 'city', 'postal', 'area', 'bathrooms', 'heating', 'oiltank', 'roof', 'rooftype', 'elecMat', 'elecYear', 'plumbMat', 'plumbYear', 'garage', 'mortgage', 'mortgageAddr']);
 return lines.join('\n');
 }
 document.getElementById('copyBtn').addEventListener('click', function () {
