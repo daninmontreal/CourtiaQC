@@ -48,7 +48,6 @@ input[type="date"] { min-width: 0;}
 .scanbtn,.decbtn { padding: 9px 14px; border: 1px solid #0b6e4f; background: #0b6e4f; color: #fff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px;}
 .decbtn { margin-top: 0; flex: none;}
 #copyBtn { width: 100%; padding: 15px; border: none; background: #0b6e4f; color: #fff; border-radius: 10px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 6px;}
-#shareBtn { width: 100%; padding: 13px; border: 1.5px solid #0b6e4f; background: #fff; color: #0b6e4f; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;}
 #copyMsg { text-align: center; color: #0b6e4f; font-weight: 600; margin-top: 10px; min-height: 20px; font-size: 15px;}
 #outText { width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #c8d4cf; border-radius: 8px; font-size: 13px; display: none;}
 .localnote { background: #eef5f1; border: 1px solid #0b6e4f; color: #0b6e4f; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.55; margin: 0 0 14px; }
@@ -86,7 +85,6 @@ input[type="date"] { min-width: 0;}
 </section>
 
 <button type="button" id="copyBtn" data-i18n="copy"></button>
-<button type="button" id="shareBtn" data-i18n="shareBtn"></button>
 <div id="copyMsg"></div>
 <textarea id="outText" rows="12" readonly></textarea>
 <p class="priv" data-i18n="priv"></p>
@@ -115,7 +113,7 @@ vin: 'VIN（车辆识别号）', model: '型号', buyyear: '购买年份', model
 decodeBtn: '解码', decoding: '正在解码…', decodeOk: '✓ 已解码：', decodeFail: '解码失败，请核对 VIN 或手动填写型号',
 heating: '供暖方式', oiltank: '油箱年份', roof: '房顶年份', mortgage: '贷款银行', mortgageAddr: '贷款银行地址',
 addDriver: '+ 再加一位驾驶员', addVehicle: '+ 再加一辆车', addProp: '+ 再加一处房产', remove: '删除',
-copy: '📋 复制我的资料', shareBtn: '📤 分享', shared: '✓ 已打开分享，选择邮件或消息应用即可发送', copied: '✓ 已复制！请粘贴到消息里发给经纪人。', copyManual: '请长按下面文本框，全选并复制，然后发给经纪人：',
+copy: '📋 复制我的资料', copied: '✓ 已复制！请粘贴到消息里发给经纪人。', copyManual: '请长按下面文本框，全选并复制，然后发给经纪人：',
 head: '',
 priv: '只有您点「复制」并亲自发送的文字会到达经纪人。' },
 fr: { title: 'CourtiaQC · Informations client', sub: 'Remplissez ce formulaire, puis touchez « Copier » et collez le texte dans un message à votre courtier. Le permis peut être lu par photo et le véhicule décodé par son NIV.',
@@ -135,7 +133,7 @@ vin: 'NIV', model: 'Modèle', buyyear: 'Année d’achat', modelPh: 'ex. Corolla
 decodeBtn: 'Décoder', decoding: 'Décodage en cours…', decodeOk: '✓ Décodé: ', decodeFail: 'Décodage impossible — vérifiez le NIV ou saisissez le modèle',
 heating: 'Mode de chauffage', oiltank: 'Année du réservoir d’huile', roof: 'Année de la toiture', mortgage: 'Créancier hypothécaire', mortgageAddr: 'Adresse du créancier',
 addDriver: '+ Ajouter un conducteur', addVehicle: '+ Ajouter un véhicule', addProp: '+ Ajouter une propriété', remove: 'Retirer',
-copy: '📋 Copier mes informations', shareBtn: '📤 Partager', shared: '✓ Choisissez Mail ou une application de messagerie', copied: '✓ Copié! Collez le texte dans un message à votre courtier.', copyManual: 'Touchez longuement le texte ci-dessous, tout sélectionner, copier, puis envoyez-le à votre courtier:',
+copy: '📋 Copier mes informations', copied: '✓ Copié! Collez le texte dans un message à votre courtier.', copyManual: 'Touchez longuement le texte ci-dessous, tout sélectionner, copier, puis envoyez-le à votre courtier:',
 head: '',
 priv: 'Seul le texte que vous copiez et envoyez vous-même parvient à votre courtier.' },
 en: { title: 'CourtiaQC · Client information', sub: 'Fill in this form, then tap “Copy” and paste the text into a message to your broker. Your licence can be read from a photo and your vehicle decoded from its VIN.',
@@ -155,7 +153,7 @@ vin: 'VIN', model: 'Model', buyyear: 'Year purchased', modelPh: 'e.g. Corolla Cr
 decodeBtn: 'Decode', decoding: 'Decoding…', decodeOk: '✓ Decoded: ', decodeFail: 'Decode failed — check the VIN or type the model',
 heating: 'Heating', oiltank: 'Oil tank year', roof: 'Roof year', mortgage: 'Mortgage lender', mortgageAddr: 'Mortgage lender address',
 addDriver: '+ Add a driver', addVehicle: '+ Add a vehicle', addProp: '+ Add a property', remove: 'Remove',
-copy: '📋 Copy my information', shareBtn: '📤 Share', shared: '✓ Pick Mail or a messaging app to send it', copied: '✓ Copied! Paste the text into a message to your broker.', copyManual: 'Long-press the text below, select all and copy, then send it to your broker:',
+copy: '📋 Copy my information', copied: '✓ Copied! Paste the text into a message to your broker.', copyManual: 'Long-press the text below, select all and copy, then send it to your broker:',
 head: '[Client information]',
 priv: 'Only the text you copy and send yourself reaches your broker.' }
 };
@@ -464,12 +462,6 @@ msg.textContent = t('copyManual');
 if (navigator.clipboard && navigator.clipboard.writeText) {
 navigator.clipboard.writeText(text).then(function () { msg.textContent = t('copied');}, fallback);
 } else fallback();
-});
-var shareBtn = document.getElementById('shareBtn');
-if (!navigator.share) { shareBtn.style.display = 'none';}
-shareBtn.addEventListener('click', function () {
-var msg = document.getElementById('copyMsg');
-navigator.share({ title: t('title'), text: serialize() }).then(function () { msg.textContent = t('shared');}).catch(function () {});
 });
 document.querySelectorAll('[data-lang]').forEach(function (b) {
 b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'));});
