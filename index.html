@@ -22,17 +22,19 @@ section { margin-bottom: 20px;}
 .card h3 { margin: 0 0 10px; font-size: 16px; display: flex; justify-content: space-between; align-items: center;}
 .rm { border: 1px solid #c8d4cf; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: #8a2b1d;}
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px;}
-.fld { display: block;}
+.fld { display: block; min-width: 0;}
 .fld.full { grid-column: 1 / -1;}
 .fld span { display: block; font-size: 13px; color: #5a6b64; margin-bottom: 4px;}
-.fld input,.fld select { width: 100%; padding: 10px; border: 1px solid #c8d4cf; border-radius: 8px; font-size: 16px; background: #fff;}
+.fld input,.fld select { width: 100%; max-width: 100%; min-width: 0; padding: 10px; border: 1px solid #c8d4cf; border-radius: 8px; font-size: 16px; background: #fff;}
+input[type="date"] { min-width: 0;}
+@supports (-webkit-touch-callout: none) { input[type="date"] { -webkit-appearance: none; appearance: none; text-align: left;} }
 .fld input.warn { border-color: #c0392b; background: #fdf0ee;}
 .photob { border: 1.5px dashed #7fae9c; border-radius: 10px; padding: 10px; margin-top: 12px; background: #f4faf7;}
 .photob.fld span { color: #0b6e4f; font-weight: 600;}
 .status { font-size: 13px; margin-top: 7px; min-height: 16px; color: #34544a;}
 .status.err { color: #c0392b;}
 .vinrow { display: flex; gap: 8px;}
-.vinrow input { flex: 1;}
+.vinrow input { flex: 1; min-width: 0;}
 .add { width: 100%; padding: 11px; border: 1.5px dashed #0b6e4f; background: #eef5f1; color: #0b6e4f; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;}
 .scanbtn,.decbtn { padding: 9px 14px; border: 1px solid #0b6e4f; background: #0b6e4f; color: #fff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px;}
 .decbtn { margin-top: 0; flex: none;}
