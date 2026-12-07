@@ -52,13 +52,6 @@ input[type="date"] { min-width: 0;}
 .vinrow { display: flex; gap: 8px; align-items: center; padding-right: 8px;}
 .vinrow input { flex: 1; min-width: 0; border: none; background: transparent; padding: 10px 0 10px 8px; font-size: 15.5px; outline: none;}
 .vincell .status { padding: 0 8px 7px; margin-top: 0;}
-.lkrow { padding: 10px 12px; background: #f7faf8; border-top: 1px solid #e3ece7;}
-.lkbtn { width: 100%; padding: 10px; border: 1.5px solid #0b6e4f; background: #fff; color: #0b6e4f; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer;}
-.lkpanel { margin-top: 8px;}
-.lkpanel[hidden] { display: none;}
-.lkmsg { font-size: 13px; color: #5a6b62;}
-.lkok { font-size: 13px; color: #0b6e4f; font-weight: 600;}
-.lkcand { display: block; width: 100%; text-align: left; margin-top: 6px; padding: 9px 10px; border: 1px solid #cfded4; border-radius: 8px; background: #fff; font-size: 14px; cursor: pointer;}
 .add { width: 100%; padding: 11px; border: 1.5px dashed #0b6e4f; background: #eef5f1; color: #0b6e4f; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;}
 .scanbtn,.decbtn { padding: 9px 14px; border: 1px solid #0b6e4f; background: #0b6e4f; color: #fff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px;}
 .decbtn { margin-top: 0; flex: none;}
@@ -126,14 +119,14 @@ input[type="date"] { min-width: 0;}
 var L = {
 zh: { title: 'CourtiaQC · 客户资料', sub: '请填写下面的表格，然后点「复制」，把文字粘贴到发给经纪人的消息里即可。驾照可以拍照自动识别，车辆可以凭 VIN 自动解码。',
 langZh: '中文', langFr: '法语', langEn: '英语',
-introNote: '请尽量填写所有信息；如果不确定，可以空着——只有客户姓名是必填的。', clientName: '客户姓名', clientEmail: '邮箱', clientPhone: '电话', nameRequired: '请先填写客户姓名（必填）', localNote: '🔒 安全提示：本页信息（包括驾照照片）都在您的设备上本地处理，不会上传。只有房产地址会发送到公开的评估卷查询服务，用来自动核对建造年份等公开信息。',
+introNote: '请尽量填写所有信息；如果不确定，可以空着——只有客户姓名是必填的。', clientName: '客户姓名', clientEmail: '邮箱', clientPhone: '电话', nameRequired: '请先填写客户姓名（必填）', localNote: '🔒 安全提示：本页信息（包括驾照照片）都在您的设备上本地处理，不会上传。只有车辆 VIN 会发送到 NHTSA 公共数据库，用来解码车型信息。',
 autoParse: '自动解析：上传驾照照片后自动识别，输入完整 VIN 后自动解码（不勾选时，点按钮手动解析）',
 driver: '驾驶员', vehicle: '车辆', property: '房产',
 surname: '姓', firstname: '名', dob: '出生日期', number: '驾照号', sex: '性别', sexM: '男', sexF: '女',
 cnYears: '驾龄(中国)', qcYears: '驾龄(QC)', demerit: '3年内被扣过分', telematics: '同意使用驾驶习惯追踪 App', optNo: '否', optYes: '是',
 vehcond: '购买时车况', condNew: '新车', condUsed: '二手车', condDemo: 'Demo 车', usage: '车辆用途', usePleasure: '家用', useCommute: '通勤', useBusiness: '商用', annualKm: '每年行驶公里', paytype: '购车方式', payFull: '全款买下', payLoan: '贷款购买', payLease: '租赁',
 owner: '房主', buydate: '购买时间', tenure: '产权情况', tenOwn: '自有（无贷款）', tenMort: '自有（有贷款）', tenRent: '租住', housetype: '房屋类型', htDetached: '独栋', htSemi: '双拼', htTown: '联排', htCondo: '公寓', htDuplex: '双户', htTriplex: '三户', htMulti: '多户（4户以上）', htMobile: '移动房屋', condounits: '公寓楼总单元数', occupancy: '房屋用途', ocOwner: '自住', ocRent: '出租', ocBoth: '自住+部分出租', ocSeason: '季节性（第二居所）', ocVacant: '空置', heatElec: '电暖', heatOil: '燃油', heatGas: '天然气', heatPump: '热泵', heatWood: '木柴', heatDual: '双能源', heatGeo: '地热', heatOther: '其他', heatingCustomPh: '请填写取暖方式',
-area: '使用面积（平方米，不含地下室）', lotarea: '占地面积（平方米）', yearbuilt: '建造年份', lkBtn: '🔍 查评估卷（自动填建造年份）', lkNeed: '请先填写邮编或地址', lkBusy: '查询中…', lkPickAddr: '点选您的地址：', lkPickOne: '找到多个结果，点选一个：', lkNone: '没查到这个地址，请手动填写', lkFail: '查询失败，请手动填写', lkFilled: '✓ 已按评估卷填入：建于 {y} 年 · {d} 户 · 总评估值 ${v}', bathrooms: '卫生间（全卫+半卫）', rooftype: '屋顶类型', roofFlat: '平屋顶', roofSloped: '斜屋顶', garage: '车库数量',
+area: '使用面积（平方米，不含地下室）', lotarea: '占地面积（平方米）', yearbuilt: '建造年份', bathrooms: '卫生间（全卫+半卫）', rooftype: '屋顶类型', roofFlat: '平屋顶', roofSloped: '斜屋顶', garage: '车库数量',
 elecMat: '电线材料', elecCopper: '铜线', elecAlu: '铝线', elecKnob: '瓷管布线（老式）', elecYear: '电线更新年份', plumbMat: '水管材料', plumbCopper: '铜管', plumbPex: 'PEX', plumbPvc: 'PVC/塑料', plumbGalv: '镀锌钢', plumbLead: '铅管', plumbYear: '水管更新年份',
 address: '地址', city: '城市', postal: '邮编', sameAddr: '与驾照地址相同',
 photo: '可选 · 驾照照片自动填写（不想拍可直接打字）', scanBtn: '📷 识别驾照', scanning: '正在识别… ', scanOk: '✓ 已自动填入，请核对一遍', scanFail: '没识别出驾照号，请重拍或手动填写', noPhoto: '请先选择驾照照片',
@@ -141,47 +134,45 @@ vin: 'VIN（车辆识别号）', model: '型号', buyyear: '购买年份', model
 decodeBtn: '解码', decoding: '正在解码…', decodeOk: '✓ 已解码：', decodeFail: '解码失败，请核对 VIN 或手动填写型号',
 heating: '供暖方式', oiltank: '油箱年份', roof: '房顶年份', mortgage: '贷款银行', mortgageAddr: '贷款银行地址',
 addDriver: '+ 再加一位驾驶员', addVehicle: '+ 再加一辆车', addProp: '+ 再加一处房产', remove: '删除',
-copy: '📋 复制我的资料', shareFile: '📤 分享表格文件', dlFile: '📥 下载表格文件', copied: '✓ 已复制！请粘贴到消息里发给经纪人。', copyManual: '请长按下面文本框，全选并复制，然后发给经纪人：',
+copy: '📋 复制我的资料', shareFile: '📤 分享表格文件', dlFile: '📥 下载表格文件', shareFallback: '分享没成功，已改为直接下载表格文件 ✓', copied: '✓ 已复制！请粘贴到消息里发给经纪人。', copyManual: '请长按下面文本框，全选并复制，然后发给经纪人：',
 head: '',
 priv: '只有您点「复制」并亲自发送的文字会到达经纪人。' },
 fr: { title: 'CourtiaQC · Informations client', sub: 'Remplissez ce formulaire, puis touchez « Copier » et collez le texte dans un message à votre courtier. Le permis peut être lu par photo et le véhicule décodé par son NIV.',
 langZh: 'Chinois', langFr: 'Français', langEn: 'Anglais',
-introNote: 'Veuillez remplir le plus d’informations possible. Si vous n’êtes pas sûr, laissez le champ vide — seul le nom du client est obligatoire.', clientName: 'Nom du client', clientEmail: 'Courriel', clientPhone: 'Téléphone', nameRequired: 'Veuillez d’abord inscrire le nom du client (obligatoire)', localNote: '🔒 Sécurité : toutes les informations de cette page — y compris la photo de votre permis — sont traitées localement sur votre appareil et ne sont jamais envoyées. Seule l’adresse de la propriété est transmise au service public de consultation du rôle d’évaluation, pour remplir automatiquement des données publiques comme l’année de construction.',
+introNote: 'Veuillez remplir le plus d’informations possible. Si vous n’êtes pas sûr, laissez le champ vide — seul le nom du client est obligatoire.', clientName: 'Nom du client', clientEmail: 'Courriel', clientPhone: 'Téléphone', nameRequired: 'Veuillez d’abord inscrire le nom du client (obligatoire)', localNote: '🔒 Note de sécurité : tout sur cette page — y compris la photo de votre permis — est traité localement sur votre appareil et n’est jamais téléversé. Seule exception : le NIV du véhicule, envoyé à la base publique NHTSA pour décoder les détails du véhicule.',
 autoParse: 'Analyse automatique: lecture du permis dès l’ajout de la photo et décodage du NIV dès qu’il est complet (sinon, utilisez les boutons)',
 driver: 'Conducteur', vehicle: 'Véhicule', property: 'Propriété',
 surname: 'Nom de famille', firstname: 'Prénom', dob: 'Date de naissance', number: 'N° de permis', sex: 'Sexe', sexM: 'Homme', sexF: 'Femme',
 cnYears: 'Expérience de conduite (Chine)', qcYears: 'Expérience de conduite (QC)', demerit: 'Points d’inaptitude (3 dernières années)', telematics: 'Accepte l’app de suivi des habitudes de conduite', optNo: 'Non', optYes: 'Oui',
 vehcond: 'Neuf ou occasion à l’achat', condNew: 'Neuf', condUsed: 'Occasion', condDemo: 'Démonstrateur', usage: 'Usage du véhicule', usePleasure: 'Plaisir', useCommute: 'Trajet travail', useBusiness: 'Affaires', annualKm: 'Kilométrage annuel (km)', paytype: 'Mode d’acquisition', payFull: 'Payé au complet', payLoan: 'Financé (prêt)', payLease: 'Loué (bail)',
 owner: 'Propriétaire', buydate: 'Date d’achat', tenure: 'Propriété', tenOwn: 'Propriétaire (sans hypothèque)', tenMort: 'Propriétaire (avec hypothèque)', tenRent: 'Locataire', housetype: 'Type de propriété', htDetached: 'Maison détachée', htSemi: 'Maison jumelée', htTown: 'Maison en rangée', htCondo: 'Copropriété (condo)', htDuplex: 'Duplex', htTriplex: 'Triplex', htMulti: 'Multiplex (4 logements et +)', htMobile: 'Maison mobile', condounits: 'Unités totales de l’immeuble', occupancy: 'Usage de la propriété', ocOwner: 'Propriétaire occupant', ocRent: 'Loué', ocBoth: 'Propriétaire occupant + logements loués', ocSeason: 'Saisonnière (résidence secondaire)', ocVacant: 'Vacante', heatElec: 'Électrique', heatOil: 'Mazout', heatGas: 'Gaz naturel', heatPump: 'Thermopompe', heatWood: 'Bois', heatDual: 'Bi-énergie', heatGeo: 'Géothermie', heatOther: 'Autre', heatingCustomPh: 'Précisez le mode de chauffage',
-area: 'Surface habitable (m², sans sous-sol)', lotarea: 'Superficie du terrain (m²)', yearbuilt: 'Année de construction', lkBtn: '🔍 Consulter le rôle d’évaluation', lkNeed: 'Entrez d’abord un code postal ou une adresse', lkBusy: 'Recherche…', lkPickAddr: 'Touchez votre adresse :', lkPickOne: 'Plusieurs résultats — touchez-en un :', lkNone: 'Adresse introuvable — remplissez à la main', lkFail: 'Échec de la recherche — remplissez à la main', lkFilled: '✓ Rempli depuis le rôle : construit en {y} · {d} logement(s) · valeur totale {v} $',
-elecMat: 'Câblage électrique', elecCopper: 'Cuivre', elecAlu: 'Aluminium', elecKnob: 'Boutons et tubes', elecYear: 'Câblage mis à jour (année)', plumbMat: 'Matériau de plomberie', plumbCopper: 'Cuivre', plumbPex: 'PEX', plumbPvc: 'PVC / plastique', plumbGalv: 'Acier galvanisé', plumbLead: 'Plomb', plumbYear: 'Plomberie mise à jour (année)', bathrooms: 'Salles de bain (complètes + d’eau)', rooftype: 'Type de toit', roofFlat: 'Plat', roofSloped: 'En pente', garage: 'Nombre de garages',
+area: 'Surface habitable (m², sans sous-sol)', lotarea: 'Superficie du terrain (m²)', yearbuilt: 'Année de construction', elecMat: 'Câblage électrique', elecCopper: 'Cuivre', elecAlu: 'Aluminium', elecKnob: 'Boutons et tubes', elecYear: 'Câblage mis à jour (année)', plumbMat: 'Matériau de plomberie', plumbCopper: 'Cuivre', plumbPex: 'PEX', plumbPvc: 'PVC / plastique', plumbGalv: 'Acier galvanisé', plumbLead: 'Plomb', plumbYear: 'Plomberie mise à jour (année)', bathrooms: 'Salles de bain (complètes + d’eau)', rooftype: 'Type de toit', roofFlat: 'Plat', roofSloped: 'En pente', garage: 'Nombre de garages',
 address: 'Adresse', city: 'Ville', postal: 'Code postal', sameAddr: 'Même adresse que sur le permis',
 photo: 'Optionnel · Photo du permis : remplissage automatique (ou tapez à la main)', scanBtn: '📷 Lire le permis', scanning: 'Lecture en cours… ', scanOk: '✓ Rempli automatiquement — veuillez vérifier', scanFail: 'Numéro de permis non reconnu — reprenez la photo ou remplissez à la main', noPhoto: 'Choisissez d’abord la photo du permis',
 vin: 'NIV', model: 'Modèle', buyyear: 'Année d’achat', modelPh: 'ex. Corolla Cross', buyYearPh: 'ex. 2021',
 decodeBtn: 'Décoder', decoding: 'Décodage en cours…', decodeOk: '✓ Décodé: ', decodeFail: 'Décodage impossible — vérifiez le NIV ou saisissez le modèle',
 heating: 'Mode de chauffage', oiltank: 'Année du réservoir d’huile', roof: 'Année de la toiture', mortgage: 'Créancier hypothécaire', mortgageAddr: 'Adresse du créancier',
 addDriver: '+ Ajouter un conducteur', addVehicle: '+ Ajouter un véhicule', addProp: '+ Ajouter une propriété', remove: 'Retirer',
-copy: '📋 Copier mes informations', shareFile: '📤 Partager le tableau', dlFile: '📥 Télécharger le tableau', copied: '✓ Copié! Collez le texte dans un message à votre courtier.', copyManual: 'Touchez longuement le texte ci-dessous, tout sélectionner, copier, puis envoyez-le à votre courtier:',
+copy: '📋 Copier mes informations', shareFile: '📤 Partager le tableau', dlFile: '📥 Télécharger le tableau', shareFallback: 'Le partage n’a pas fonctionné — le tableau a été téléchargé à la place.', copied: '✓ Copié! Collez le texte dans un message à votre courtier.', copyManual: 'Touchez longuement le texte ci-dessous, tout sélectionner, copier, puis envoyez-le à votre courtier:',
 head: '',
 priv: 'Seul le texte que vous copiez et envoyez vous-même parvient à votre courtier.' },
 en: { title: 'CourtiaQC · Client information', sub: 'Fill in this form, then tap “Copy” and paste the text into a message to your broker. Your licence can be read from a photo and your vehicle decoded from its VIN.',
 langZh: 'Chinese', langFr: 'French', langEn: 'English',
-introNote: 'Please fill in as much information as you can. If you are not sure about something, just leave it blank — only the client name is required.', clientName: 'Client name', clientEmail: 'Email', clientPhone: 'Phone', nameRequired: 'Please enter the client name first (required)', localNote: '🔒 Security note: everything on this page — including your licence photo — is processed locally on your device and is never uploaded. Only the property address is sent to the public assessment-roll lookup service, to auto-fill public facts such as the year built.',
+introNote: 'Please fill in as much information as you can. If you are not sure about something, just leave it blank — only the client name is required.', clientName: 'Client name', clientEmail: 'Email', clientPhone: 'Phone', nameRequired: 'Please enter the client name first (required)', localNote: '🔒 Security note: everything on this page — including your licence photo — is processed locally on your device and is never uploaded. The only exception is your vehicle VIN, sent to the public NHTSA database to decode the vehicle details.',
 autoParse: 'Auto-parse: read the licence as soon as a photo is added, and decode the VIN as soon as it is complete (otherwise use the buttons)',
 driver: 'Driver', vehicle: 'Vehicle', property: 'Property',
 surname: 'Last name', firstname: 'First name', dob: 'Date of birth', number: 'Licence number', sex: 'Sex', sexM: 'Male', sexF: 'Female',
 cnYears: 'Driving experience (China)', qcYears: 'Driving experience (QC)', demerit: 'Demerit points in the last 3 years', telematics: 'Willing to use a driving-habits tracking app', optNo: 'No', optYes: 'Yes',
 vehcond: 'New or used when purchased', condNew: 'New', condUsed: 'Used', condDemo: 'Demo', usage: 'How the vehicle is used', usePleasure: 'Pleasure', useCommute: 'Commuting', useBusiness: 'Business', annualKm: 'Annual kilometres (km)', paytype: 'Purchase type', payFull: 'Paid in full', payLoan: 'Financed (loan)', payLease: 'Leased',
 owner: 'Homeowner', buydate: 'Purchase date', tenure: 'Ownership', tenOwn: 'Owned (no mortgage)', tenMort: 'Owned (with mortgage)', tenRent: 'Renting', housetype: 'Property type', htDetached: 'Detached', htSemi: 'Semi-detached', htTown: 'Townhouse', htCondo: 'Condo', htDuplex: 'Duplex', htTriplex: 'Triplex', htMulti: 'Multiplex (4+ units)', htMobile: 'Mobile home', condounits: 'Total units in the building', occupancy: 'How the property is used', ocOwner: 'Owner-occupied', ocRent: 'Rented out', ocBoth: 'Owner-occupied + rented units', ocSeason: 'Seasonal (second home)', ocVacant: 'Vacant', heatElec: 'Electric', heatOil: 'Oil', heatGas: 'Natural gas', heatPump: 'Heat pump', heatWood: 'Wood', heatDual: 'Dual energy', heatGeo: 'Geothermal', heatOther: 'Other', heatingCustomPh: 'Specify heating type',
-area: 'Living area (m², excl. basement)', lotarea: 'Lot area (m²)', yearbuilt: 'Year built', lkBtn: '🔍 Look up assessment roll', lkNeed: 'Enter a postal code or address first', lkBusy: 'Looking up…', lkPickAddr: 'Tap your address:', lkPickOne: 'Several matches — tap one:', lkNone: 'Address not found — please fill in manually', lkFail: 'Lookup failed — please fill in manually', lkFilled: '✓ Filled from the assessment roll: built {y} · {d} dwelling(s) · total value ${v}',
-elecMat: 'Electrical wiring', elecCopper: 'Copper', elecAlu: 'Aluminum', elecKnob: 'Knob-and-tube', elecYear: 'Wiring updated (year)', plumbMat: 'Plumbing material', plumbCopper: 'Copper', plumbPex: 'PEX', plumbPvc: 'PVC / plastic', plumbGalv: 'Galvanized steel', plumbLead: 'Lead', plumbYear: 'Plumbing updated (year)', bathrooms: 'Bathrooms (full + half)', rooftype: 'Roof type', roofFlat: 'Flat', roofSloped: 'Sloped', garage: 'Number of garages',
+area: 'Living area (m², excl. basement)', lotarea: 'Lot area (m²)', yearbuilt: 'Year built', elecMat: 'Electrical wiring', elecCopper: 'Copper', elecAlu: 'Aluminum', elecKnob: 'Knob-and-tube', elecYear: 'Wiring updated (year)', plumbMat: 'Plumbing material', plumbCopper: 'Copper', plumbPex: 'PEX', plumbPvc: 'PVC / plastic', plumbGalv: 'Galvanized steel', plumbLead: 'Lead', plumbYear: 'Plumbing updated (year)', bathrooms: 'Bathrooms (full + half)', rooftype: 'Roof type', roofFlat: 'Flat', roofSloped: 'Sloped', garage: 'Number of garages',
 address: 'Address', city: 'City', postal: 'Postal code', sameAddr: 'Same address as on the licence',
 photo: 'Optional · Licence photo auto-fill (or just type it in)', scanBtn: '📷 Scan licence', scanning: 'Scanning… ', scanOk: '✓ Filled in automatically — please double-check', scanFail: 'Could not read the licence number — retake the photo or type it in', noPhoto: 'Choose a licence photo first',
 vin: 'VIN', model: 'Model', buyyear: 'Year purchased', modelPh: 'e.g. Corolla Cross', buyYearPh: 'e.g. 2021',
 decodeBtn: 'Decode', decoding: 'Decoding…', decodeOk: '✓ Decoded: ', decodeFail: 'Decode failed — check the VIN or type the model',
 heating: 'Heating', oiltank: 'Oil tank year', roof: 'Roof year', mortgage: 'Mortgage lender', mortgageAddr: 'Mortgage lender address',
 addDriver: '+ Add a driver', addVehicle: '+ Add a vehicle', addProp: '+ Add a property', remove: 'Remove',
-copy: '📋 Copy my information', shareFile: '📤 Share spreadsheet', dlFile: '📥 Download spreadsheet', copied: '✓ Copied! Paste the text into a message to your broker.', copyManual: 'Long-press the text below, select all and copy, then send it to your broker:',
+copy: '📋 Copy my information', shareFile: '📤 Share spreadsheet', dlFile: '📥 Download spreadsheet', shareFallback: 'Sharing did not work — the spreadsheet was downloaded instead.', copied: '✓ Copied! Paste the text into a message to your broker.', copyManual: 'Long-press the text below, select all and copy, then send it to your broker:',
 head: '[Client information]',
 priv: 'Only the text you copy and send yourself reaches your broker.' }
 };
@@ -278,8 +269,7 @@ return d;
 }
 function propCard() {
 var d = cardEl('property', '<div class="ftab"><label class="fld samerow"><input type="checkbox" class="samecb"><span data-i18n="sameAddr"></span></label>' +
-PROP_FIELDS.map(function (f) { var h = fieldHtml(f[0], f[1], f[2]); if (f[0] === 'postal') h += '<div class="lkrow"><button type="button" class="lkbtn" data-i18n="lkBtn"></button><div class="lkpanel" hidden></div></div>'; return h;}).join('') + '</div>');
-d.querySelector('.lkbtn').addEventListener('click', function () { runLookup(d);});
+PROP_FIELDS.map(function (f) { return fieldHtml(f[0], f[1], f[2]);}).join('') + '</div>');
 d.querySelector('.samecb').addEventListener('change', function () { syncProps();});
 var htSel = d.querySelector('select[data-k="housetype"]');
 var cuRow = d.querySelector('[data-k="condounits"]').closest('.fld');
@@ -310,55 +300,6 @@ if (!src) return;
 var inp = prop.querySelector('[data-k="' + k + '"]');
 if (inp) inp.value = val(src, k);
 });
-}
-var LOOKUP_API = 'https://qc-lookup.daninmontreal.workers.dev';
-function lkEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');}
-function lkShow(card, html) { var p = card.querySelector('.lkpanel'); if (!p) return; p.hidden = false; p.innerHTML = html;}
-function lkMsg(card, key) { lkShow(card, '<div class="lkmsg">' + t(key) + '</div>');}
-function applyRoll(card, info) {
-if (!info) return;
-if (info.year) setField(card, 'yearbuilt', String(info.year));
-var areaInp = card.querySelector('[data-k="area"]');
-if (info.area && areaInp && !areaInp.value) setField(card, 'area', String(info.area));
-var lotInp = card.querySelector('[data-k="lotarea"]');
-if (info.lot && lotInp && !lotInp.value) setField(card, 'lotarea', String(info.lot));
-if (info.buildingUnits) setField(card, 'condounits', String(info.buildingUnits));
-var v = info.valTotal ? Number(info.valTotal).toLocaleString('en-CA') : '—';
-lkShow(card, '<div class="lkok">' + t('lkFilled').replace('{y}', info.year || '—').replace('{d}', info.units || '—').replace('{v}', v) + '</div>');
-}
-function lookupAddr(card, addrText) {
-lkMsg(card, 'lkBusy');
-fetch(LOOKUP_API + '/api/lookup?address=' + encodeURIComponent(addrText)).then(function (r) { return r.json();}).then(function (r) {
-if (r.ok && r.info) { applyRoll(card, r.info); return;}
-if (r.reason === 'candidates' && r.candidates && r.candidates.length) {
-lkShow(card, '<div class="lkmsg">' + t('lkPickOne') + '</div>' + r.candidates.map(function (c, i) { return '<button type="button" class="lkcand" data-i="' + i + '">' + lkEsc(c.canonical) + '</button>';}).join(''));
-Array.prototype.forEach.call(card.querySelectorAll('.lkcand'), function (b) { b.addEventListener('click', function () { applyRoll(card, r.candidates[Number(b.getAttribute('data-i'))].info);});});
-return;
-}
-lkMsg(card, 'lkNone');
-}).catch(function () { lkMsg(card, 'lkFail');});
-}
-function runLookup(card) {
-var postalInp = card.querySelector('[data-k="postal"]');
-var postal = (postalInp && postalInp.value || '').replace(/\s+/g, '').toUpperCase();
-var addr = val(card, 'address'), city = val(card, 'city');
-if (/^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(postal)) {
-lkMsg(card, 'lkBusy');
-fetch(LOOKUP_API + '/api/postal?code=' + postal).then(function (r) { return r.json();}).then(function (r) {
-if (!r.ok || !r.addresses || !r.addresses.length) { if (addr) lookupAddr(card, addr + (city ? ', ' + city : '')); else lkMsg(card, 'lkNone'); return;}
-lkShow(card, '<div class="lkmsg">' + t('lkPickAddr') + '</div>' + r.addresses.map(function (a, i) { return '<button type="button" class="lkcand" data-i="' + i + '">' + lkEsc(a.civic + ' ' + a.street + (a.unit ? ' app. ' + a.unit : '')) + ' — ' + lkEsc(a.city) + '</button>';}).join(''));
-Array.prototype.forEach.call(card.querySelectorAll('.lkcand'), function (b) { b.addEventListener('click', function () {
-var a = r.addresses[Number(b.getAttribute('data-i'))];
-setField(card, 'address', a.civic + ' ' + a.street + (a.unit ? ', app. ' + a.unit : ''));
-setField(card, 'city', a.city);
-setField(card, 'postal', postal);
-lookupAddr(card, a.civic + ' ' + a.street + (a.unit ? ' app. ' + a.unit : '') + ', ' + a.city);
-});});
-}).catch(function () { lkMsg(card, 'lkFail');});
-return;
-}
-if (addr) { lookupAddr(card, addr + (city ? ', ' + city : '')); return;}
-lkMsg(card, 'lkNeed');
 }
 function syncProps() {
 document.querySelectorAll('.card[data-kind="property"]').forEach(function (pc) {
@@ -704,11 +645,7 @@ if (row) row.classList.remove('reqerr');
 shareBtn.addEventListener('click', function () {
 if (!requireName()) return;
 var blob = buildXlsxBlob();
-if (shareMode() === 'share') {
-var file = new File([blob], shareFileName(), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-navigator.share({ files: [file], title: t('head') }).catch(function () {});
-return;
-}
+function downloadIt() {
 var url = URL.createObjectURL(blob);
 var a = document.createElement('a');
 a.href = url;
@@ -717,6 +654,19 @@ document.body.appendChild(a);
 a.click();
 a.remove();
 setTimeout(function () { URL.revokeObjectURL(url);}, 4000);
+}
+function shareFailed() {
+downloadIt();
+document.getElementById('copyMsg').textContent = t('shareFallback');
+}
+if (shareMode() === 'share') {
+var file = new File([blob], shareFileName(), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+try {
+navigator.share({ files: [file], title: t('head') }).catch(shareFailed);
+} catch (e) { shareFailed(); }
+return;
+}
+downloadIt();
 });
 document.getElementById('copyBtn').addEventListener('click', function () {
 if (!requireName()) return;
